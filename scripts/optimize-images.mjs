@@ -67,30 +67,34 @@ function readPreviousManifest () {
 async function optimize (file, previous) {
   const url = publicUrl(file)
   const meta = await sharp(file).metadata()
-  if (!meta.width || !meta.height) return null
+  const isAnimated = (meta.pages ?? 1) > 1
+  const width = meta.width
+  const height = isAnimated && meta.pageHeight ? meta.pageHeight : meta.height
+  if (!width || !height) return null
 
-  const widths = WIDTHS.filter((w) => w < meta.width)
-  widths.push(Math.min(meta.width, Math.max(...WIDTHS)))
+  const widths = WIDTHS.filter((w) => w < width)
+  widths.push(Math.min(width, Math.max(...WIDTHS)))
   const uniqueWidths = [...new Set(widths)].sort((a, b) => a - b)
 
   const variants = []
-  for (const width of uniqueWidths) {
-    const out = variantPath(file, width)
+  for (const targetWidth of uniqueWidths) {
+    const out = variantPath(file, targetWidth)
     if (!isFresh(out, file)) {
-      const info = await sharp(file)
-        .resize({ width, withoutEnlargement: true })
+      const info = await sharp(file, isAnimated ? { animated: true } : undefined)
+        .resize({ width: targetWidth, withoutEnlargement: true })
         .webp({ quality: WEBP_QUALITY, effort: 4 })
         .toFile(out)
-      variants.push({ w: info.width, h: info.height, url: '/images/_opt/' + path.basename(out) })
+      const outHeight = isAnimated ? Math.round((height / width) * info.width) : info.height
+      variants.push({ w: info.width, h: outHeight, url: '/images/_opt/' + path.basename(out) })
     } else {
-      const cached = (previous[url]?.variants ?? []).find((v) => v.w === width)
-      variants.push(cached ?? { w: width, h: Math.round((meta.height / meta.width) * width), url: '/images/_opt/' + path.basename(out) })
+      const cached = (previous[url]?.variants ?? []).find((v) => v.w === targetWidth)
+      variants.push(cached ?? { w: targetWidth, h: Math.round((height / width) * targetWidth), url: '/images/_opt/' + path.basename(out) })
     }
   }
 
   return {
-    width: meta.width,
-    height: meta.height,
+    width,
+    height,
     variants: variants.sort((a, b) => a.w - b.w),
   }
 }

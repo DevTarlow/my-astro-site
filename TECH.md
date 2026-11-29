@@ -74,8 +74,8 @@ Posts and project notes are Markdown files. The schemas live in
 
 - `src/content/blog/`: `title`, `pubDate`, `description`, `tags`, optional
   `featuredimage`, optional `draft`
-- `src/content/projects/`: the same fields plus optional `image`, `github`,
-  `url`, `featured`, and a `category` of `Launched` or `Development`
+- `src/content/projects/`: the same fields plus optional `image`, `imageAlt`, `github`,
+  `url`, `notice`, `featured`, and a `category` of `Launched`, `Development`, or `Paused`
 
 `draft: true` hides a piece from production builds and shows it in development.
 Tag URLs are case sensitive and deliberately few; retired tag addresses redirect
