@@ -10,6 +10,7 @@ const blog = defineCollection({
     description: z.string(),
     tags: z.array(z.string()),
     featuredimage: z.string().optional(),
+    featuredimageAlt: z.string().optional(),
     draft: z.boolean().optional(),
   }),
 })
@@ -22,6 +23,7 @@ const projects = defineCollection({
     description: z.string(),
     tags: z.array(z.string()),
     image: z.string().optional(),
+    imageAlt: z.string().optional(),
     github: z.string().optional(),
     url: z.string().optional(),
     /** Status line shown as a callout on the project page, e.g. paused or retired. */

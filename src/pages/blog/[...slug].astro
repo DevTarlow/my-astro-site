@@ -89,7 +89,7 @@ const jsonLd = {
           <figure class="essay-hero">
             <ContentImage
               src={post.data.featuredimage}
-              alt=""
+              alt={post.data.featuredimageAlt ?? post.data.title}
               sizes="(max-width: 1000px) 100vw, 1080px"
               loading="eager"
             />

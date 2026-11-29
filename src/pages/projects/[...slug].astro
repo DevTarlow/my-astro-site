@@ -46,9 +46,7 @@ const jsonLd = {
   title={project.data.title}
   description={project.data.description}
   image={project.data.image}
-  ogType="article"
-  publishedTime={project.data.pubDate.toISOString()}
-  articleTags={tags}
+  ogType="website"
   jsonLd={jsonLd}
   view="page"
 >
@@ -106,7 +104,7 @@ const jsonLd = {
           <figure class="project-hero">
             <ContentImage
               src={project.data.image}
-              alt=""
+              alt={project.data.imageAlt ?? project.data.title.split(' - ')[0]}
               sizes="(max-width: 1000px) 100vw, 1100px"
               loading="eager"
             />
