@@ -3,7 +3,7 @@
     if (window.__imageZoomInit) return
     window.__imageZoomInit = true
     const style = document.createElement('style')
-    style.textContent = 'article img{cursor:zoom-in}article a img{cursor:pointer}'
+    style.textContent = 'article img{cursor:zoom-in}article a img{cursor:pointer}article img[tabindex="0"]:focus-visible{outline:2px solid var(--brass,#CFAE7B);outline-offset:3px;border-radius:2px}'
     document.head.appendChild(style)
 
     // Everything outside the dialog, so the page behind it cannot be reached by
@@ -19,19 +19,33 @@
       }
     }
 
+    function markZoomableImages () {
+      for (const img of document.querySelectorAll('article img')) {
+        if (img.closest('a') || img.getAttribute('aria-hidden') === 'true') continue
+        if (!img.hasAttribute('tabindex')) img.setAttribute('tabindex', '0')
+        if (!img.hasAttribute('role')) img.setAttribute('role', 'button')
+        if (!img.hasAttribute('aria-haspopup')) img.setAttribute('aria-haspopup', 'dialog')
+      }
+    }
+
     // A View Transition can replace the page while the dialog is open, which
     // would leave the body scrolled-locked and the shell inert. Reset on load.
     document.addEventListener('astro:page-load', function () {
+      markZoomableImages()
       if (document.querySelector('[data-image-zoom]')) return
       document.body.style.overflow = ''
       setBackgroundInert(false)
     })
 
-    document.addEventListener('click', function (e) {
-      const img = e.target.closest('article img')
-      if (!img || img.closest('a')) return
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', markZoomableImages, { once: true })
+    } else {
+      markZoomableImages()
+    }
 
-      const src = img.getAttribute('src')
+    function openZoom (img) {
+      const src = img.currentSrc || img.getAttribute('src')
+      if (!src) return
       const alt = img.getAttribute('alt') || ''
 
       const overlay = document.createElement('div')
@@ -85,7 +99,7 @@
         setTimeout(function () { overlay.remove() }, 200)
         // Hand focus back to the image that opened the dialog.
         if (img.isConnected) {
-          img.setAttribute('tabindex', '-1')
+          if (!img.hasAttribute('tabindex')) img.setAttribute('tabindex', '-1')
           img.focus({ preventScroll: true })
         }
       }
@@ -95,6 +109,20 @@
       overlay.addEventListener('click', function (ev) {
         if (ev.target.tagName !== 'IMG') close()
       })
+    }
+
+    document.addEventListener('click', function (e) {
+      const img = e.target.closest('article img')
+      if (!img || img.closest('a')) return
+      openZoom(img)
+    })
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      const img = e.target.closest && e.target.closest('article img')
+      if (!img || img.closest('a')) return
+      e.preventDefault()
+      openZoom(img)
     })
   })()
 </script>
