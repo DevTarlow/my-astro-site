@@ -2,7 +2,7 @@
 title: CopySprout - AI Writing Tool for Etsy Sellers
 pubDate: 2026-08-08
 draft: false
-category: Launched
+category: Paused
 tags:
   - etsy
   - ai-writing

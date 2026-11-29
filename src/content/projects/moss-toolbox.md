@@ -3,7 +3,7 @@ title: Moss Toolbox - AI Tools That Know Your Business
 pubDate: 2026-09-01
 draft: false
 category: Paused
-url: https://mosstoolbox.com/
+url: https://mossphotostudio.com/
 tags:
   - ai-tools
   - business

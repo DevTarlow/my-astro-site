@@ -2,7 +2,7 @@
 title: SkyBuddy - Chrome Extension
 pubDate: 2026-07-04T00:00:00.000Z
 draft: false
-category: Development
+category: Paused
 tags:
   - chrome-extension
   - bluesky

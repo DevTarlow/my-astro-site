@@ -42,7 +42,7 @@ People go to Etsy expecting real handmade goods. When AI-generated listings bury
 ## Pricing
 
 - Free: 10 checks/day, enough for casual shopping.
-- Pro: $4/month or $48/year for 100 checks/day, detailed breakdowns, check history, and auto-check on listing pages.
+- Pro: $5/month or $48/year for 100 checks/day, detailed breakdowns, check history, and auto-check on listing pages.
 
 ## What is next
 

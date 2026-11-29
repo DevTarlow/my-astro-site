@@ -19,7 +19,7 @@ description: >-
 image: /images/marimo-bot-app.png
 ---
 
-I have six projects going right now (CopySprout, Moss Toolbox, Pixel Juice Studio, Handmade Checker, IndieGameScout, and Background Swapper), and each one has its own voice, audience, and backlog. The part I wanted help with first was all the writing and growth work around them, because opening a generic chat window meant re-explaining the product, the buyer, and the tone every single time.
+When I started building Marimo Bot, I had six projects going at once (CopySprout, Moss Toolbox, Pixel Juice Studio, Handmade Checker, IndieGameScout, and Background Swapper), and each one had its own voice, audience, and backlog. The part I wanted help with first was all the writing and growth work around them, because opening a generic chat window meant re-explaining the product, the buyer, and the tone every single time.
 
 So I built Marimo Bot, a desktop app that works inside a folder you choose. Marimo is the main bot I talk to, and I keep specialized bots (Writer, Marketer, Researcher, Coder, Analyst, Personal assistant) with their own instructions, tools, memory, and models. The app doesn't bundle a model or require an account; I point it at DeepSeek, Google Gemini, OpenCode Go, OpenRouter, or a local `llama.cpp` server.
 

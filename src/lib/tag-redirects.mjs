@@ -51,6 +51,7 @@ const folded = {
   markdown: 'web-development',
   'theme design': 'web-development',
   ProductLaunch: 'launches',
+  'pixel-juice-studio': 'launches',
   ChromeExtension: 'browser-extensions',
   Etsy: 'etsy',
 }
@@ -68,10 +69,13 @@ const dropped = [
   'MossAIStudio',
   'MossToolbox',
   'ai coding',
+  'browser',
   'developer journey',
+  'gamedev',
   'generative ai',
   'new blog',
   'personal-project',
+  'pixel-art',
   'technology sharing',
   'tool',
 ]

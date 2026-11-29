@@ -14,16 +14,18 @@ description: >-
   A single HTML file that adds squash and stretch, hit flash, outline, glow, and
   pixel particles to your sprites, then exports a PNG sprite sheet or animated
   GIF. Twelve dollars, once.
-image: /images/pixel-juice-studio-app.gif
+image: /images/pixel-juice-studio-banner.png
 ---
 
 When you drop a finished pixel sprite into a game and it lands a hit without any reaction, it feels flat.
 
 Pixel Juice Studio is a single-file browser tool for adding that hit feel: import a sprite, dial in squash and stretch, hit flash, outline, glow, and pixel particles, then export a PNG sprite sheet or animated GIF.
 
+![Pixel Juice Studio Application](/images/pixel-juice-studio-app.webp)
+
 There are eighteen particle types and an emitter handle you can drag anywhere on the canvas (above the sprite, under its feet, or off to the side), using the same random seed so exports match what you previewed.
 
-![Pixel Juice Studio Particles](/images/pixel-juice-studio-particle-types.gif)
+![Pixel Juice Studio Particles](/images/pixel-juice-studio-particle-types.webp)
 
 If you want standalone effects like sparks, dust puffs, or muzzle flashes, an effect project opens an empty transparent canvas at your chosen size with particles already running. Twelve presets are built in, starting on Plain (everything off) with a one-click Game Juice preset to bring effects in fast.
 

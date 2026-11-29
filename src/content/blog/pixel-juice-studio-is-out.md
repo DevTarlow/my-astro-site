@@ -2,7 +2,7 @@
 title: Pixel Juice Studio Is Out - One File, and the Hit Your Sprites Were Missing
 pubDate: 2026-10-06
 description: Pixel Juice Studio is live. It is a single-file browser tool for game juice that exports clean PNG sprite sheets and animated GIFs offline.
-tags: [pixel-juice-studio, pixel-art, gamedev, browser, local-first]
+tags: [launches, local-first]
 featuredimage: /images/pixel-juice-studio-banner.png
 draft: false
 ---
@@ -17,7 +17,7 @@ You import a sprite, dial in the effects until the hit feels right, and export a
 
 There are eighteen particle types and an emitter handle you can drag anywhere on the canvas (above the sprite's head, under its feet, or off to the side), and the same seed produces the exact same particle field every time you export.
 
-![Pixel Juice Studio Particles](/images/pixel-juice-studio-particle-types.gif)
+![Pixel Juice Studio Particles](/images/pixel-juice-studio-particle-types.webp)
 
 If you just want an impact spark, dust puff, or muzzle flash on its own, an effect project opens an empty canvas at the exact pixel size you pick with particles already running. Drag the emitter where the burst should land and export on transparency.
 
@@ -25,7 +25,7 @@ There are also twelve built-in presets. The default preset is called Plain with 
 
 ## One file, nothing to install
 
-![Pixel Juice Studio Application](/images/pixel-juice-studio-app.gif)
+![Pixel Juice Studio Application](/images/pixel-juice-studio-app.webp)
 
 The studio ships as a single HTML file. You buy it, download it, double-click it, and it opens in Chrome, Edge, or Firefox with everything self-contained so it runs completely offline.
 
