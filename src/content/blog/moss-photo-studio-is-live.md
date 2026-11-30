@@ -29,7 +29,7 @@ So I rebuilt around that single job. Instead of throwing twenty unrelated widget
 
 [Moss Photo Studio](https://mossphotostudio.com/) puts four tools under one account and one credit balance:
 
-- **Set Builder** takes one product photo, reads it and plans a shot list for free (0 credits), and lets you generate only the frames you pick at 1 credit each, then download individual shots or a `.zip` set.
+- **Set Builder (AI Image Studio)** takes one product photo, reads it and plans a shot list for free (0 credits), and lets you generate only the frames you pick at 1 credit each, then download individual shots or a `.zip` set.
 - **AI Image Editor** opens any existing photo or generated frame and changes the background, lighting, surface, or puts the item on a model from templates or plain-English directions.
 - **AI Image Generator** creates up to four new scenes from a description or a saved item, and sends any result straight into the editor if you want to adjust it.
 - **Listing Writer** uses the same photo read to draft three titles, a description, key points, and tags sized for Etsy, Shopify, eBay, Poshmark, Depop, Vinted, TikTok Shop, or your own site.
@@ -44,4 +44,4 @@ Getting to launch day took a lot of late sessions, rewriting pages that felt clu
 
 Now that it is live, the real work starts. I am looking forward to making improvements as people use it, adding new features based on what sellers run into day to day, and keeping pricing and limits simple so people can create freely and put their products in front of more buyers without another monthly subscription standing in the way.
 
-If you want a closer breakdown of how the app is built, I wrote up the [Moss Photo Studio project page](/projects/moss-photo-studio/), or you can jump in with 10 free credits at [mossphotostudio.com](https://mossphotostudio.com/).
+If you want a closer breakdown of how the app is built, I wrote up the [Moss Photo Studio project page](/projects/moss-photo-studio/) and a longer [case study on Moss AI Studio](https://mossaistudio.com/projects/moss-photo-studio/), or you can jump in with 10 free credits at [mossphotostudio.com](https://mossphotostudio.com/).

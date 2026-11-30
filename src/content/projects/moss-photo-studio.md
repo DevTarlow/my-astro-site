@@ -52,4 +52,4 @@ Reading a photo and planning a shot list cost 0 credits. Every image or listing 
 
 Even with the studio built to preserve glazes, weave, labels, and proportions, AI images can still slip on tiny packaging print or tricky reflections. The app reminds users upfront to check finished frames before publishing and remake any shot from the same source photo if needed, and failed generations refund credits automatically.
 
-It runs on Astro, Tailwind CSS, vanilla JS, Firebase (Auth, Firestore, Storage, Cloud Functions), and Stripe. You can try it at [mossphotostudio.com](https://mossphotostudio.com/) or read the personal launch story in [Moss Photo Studio Is Live](/blog/moss-photo-studio-is-live/).
+It runs on Astro, Tailwind CSS, vanilla JS, Firebase (Auth, Firestore, Storage, Cloud Functions), and Stripe. You can try it at [mossphotostudio.com](https://mossphotostudio.com/), read the personal launch story in [Moss Photo Studio Is Live](/blog/moss-photo-studio-is-live/), or read the longer build case study on [Moss AI Studio](https://mossaistudio.com/projects/moss-photo-studio/).
