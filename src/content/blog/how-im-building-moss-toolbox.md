@@ -14,7 +14,7 @@ Most of the tools I build start from a small annoyance that keeps coming up. For
 
 So I put them into one home at [Moss Toolbox](https://mosstoolbox.com).
 
-> Update, September 2026: the toolbox has changed since this was written. The free browser tools are retired, the monthly membership is gone, and the whole box is AI tools on pay-as-you-go credits. I updated the details below to match.
+> Update, November 2026: the free browser tools are retired, the monthly membership is gone, and Moss Toolbox itself is paused. mosstoolbox.com now forwards to [Moss Photo Studio](https://mossphotostudio.com/), where the image tools ended up. New accounts there start with 10 free credits and every image or listing costs 1 credit, so the credit numbers below describe the old toolbox, not the studio.
 
 ## What is in the toolbox
 
