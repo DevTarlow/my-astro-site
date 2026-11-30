@@ -28,7 +28,9 @@ variants are always current.
 
 ## Stack
 
-- Astro 6 with content collections and the sitemap integration
+- Astro 7 with content collections and the sitemap integration
+- Markdown through the unified pipeline (`@astrojs/markdown-remark`), so the
+  rehype table and image plugins keep running
 - Tailwind CSS 3 for utility styling, plus custom CSS for the tokens and prose
 - TypeScript for the content and helper layers
 - View Transitions for client-side navigation, so the star field and page chrome

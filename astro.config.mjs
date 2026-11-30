@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 
 import sitemap from '@astrojs/sitemap';
 import wrapTables from './plugins/rehype-wrap-tables.mjs';
@@ -20,7 +21,13 @@ export default defineConfig({
     prefetchAll: true,
     defaultStrategy: 'hover',
   },
+  // Astro 7 defaults compressHTML to 'jsx', which strips whitespace between
+  // inline elements. Keep the v6 HTML-aware behavior until spacing is audited.
+  compressHTML: true,
   markdown: {
+    // Astro 7 renders Markdown with Sätteri by default. The two HAST plugins
+    // below are still written for the unified pipeline, so opt back into it.
+    processor: unified(),
     rehypePlugins: [wrapTables, optimizeImages],
   },
 });

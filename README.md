@@ -16,7 +16,7 @@ No accounts, no comments, no feed to refresh. If you want new posts, there is an
 
 A static site, generated at build time and served as plain HTML. Fonts are self-hosted, so visiting costs no third-party requests. The one script that is not mine is Google Analytics, and it loads nothing until a visitor accepts it.
 
-- **Astro 6** for the build and the content collections
+- **Astro 7** for the build and the content collections
 - **Tailwind CSS 3** for styling and tokens
 - **TypeScript** where it earns its keep
 - **View Transitions** so moving between pages does not reload the sky

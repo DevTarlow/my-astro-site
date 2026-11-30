@@ -51,7 +51,9 @@ This repo is developed directly on `main`: history is linear, there are no featu
 
 ## Architecture
 
-This is a static site built with **Astro 6**, **Tailwind CSS 3**, and **TypeScript**. Content is published as flat HTML - no server runtime. The site uses **View Transitions** (`<ClientRouter />` in BaseLayout) so client-side scripts must be re-entrant: use inline scripts with `data-astro-rerun` or listen to `astro:page-load`, and guard against duplicate handler registration on `window`.
+This is a static site built with **Astro 7**, **Tailwind CSS 3**, and **TypeScript**. Content is published as flat HTML - no server runtime. The site uses **View Transitions** (`<ClientRouter />` in BaseLayout) so client-side scripts must be re-entrant: use inline scripts with `data-astro-rerun` or listen to `astro:page-load`, and guard against duplicate handler registration on `window`.
+
+Astro 7 renders Markdown with Sätteri by default. `astro.config.mjs` sets `markdown.processor` to `unified()` (from `@astrojs/markdown-remark`) so the two rehype plugins keep working, and keeps `compressHTML: true` so whitespace between inline elements matches the Astro 6 output. Change either one only with a visual pass at 390px and 1440px.
 
 ### Content Collections
 
