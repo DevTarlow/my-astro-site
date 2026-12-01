@@ -12,7 +12,6 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="space-wash" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
-<span class="shooting-star" id="shooting-star" aria-hidden="true"></span>
 
 <script is:inline data-astro-rerun>
   (function () {
@@ -28,18 +27,18 @@
     if (!ctx) return
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const shootingStar = document.getElementById('shooting-star')
     let width = 0
     let height = 0
     let dpr = 1
     let stars = []
+    let meteors = []
     let pointerX = 0
     let pointerY = 0
     let currentX = 0
     let currentY = 0
     let lastDraw = 0
     let frame = null
-    let shootTimer = 0
+    let nextMeteorAt = 0
     let visibilityHandler = null
     let resizeHandler = null
     let pointerHandler = null
@@ -55,6 +54,49 @@
 
     function animate () {
       return !reduceMotion.matches && !stillMode && !document.hidden
+    }
+
+    function spawnMeteor (now) {
+      if (!width || !height) return
+      const goingLeft = Math.random() < 0.72
+      const angleDeg = goingLeft
+        ? 142 + Math.random() * 24
+        : 14 + Math.random() * 24
+      const rad = (angleDeg * Math.PI) / 180
+      const ux = Math.cos(rad)
+      const uy = Math.sin(rad)
+      const startX = goingLeft
+        ? width * (0.38 + Math.random() * 0.56)
+        : width * (0.06 + Math.random() * 0.52)
+      const startY = height * (0.04 + Math.random() * 0.36)
+      const baseSpan = Math.min(width, height)
+      const distance = Math.max(220, baseSpan * (0.36 + Math.random() * 0.34))
+      const duration = 950 + Math.random() * 750
+      const trailLength = Math.min(180, Math.max(85, distance * (0.28 + Math.random() * 0.14)))
+      const warm = Math.random() < 0.65
+
+      meteors.push({
+        startX: startX,
+        startY: startY,
+        ux: ux,
+        uy: uy,
+        distance: distance,
+        duration: duration,
+        trailLength: trailLength,
+        width: 1 + Math.random() * 0.7,
+        warm: warm,
+        startTime: now,
+      })
+    }
+
+    function scheduleNextMeteor (now, initial) {
+      if (initial) {
+        nextMeteorAt = now + 2200 + Math.random() * 2600
+        return
+      }
+      // Occasional subtle double streak followed by a longer quiet interval.
+      const pair = Math.random() < 0.2
+      nextMeteorAt = now + (pair ? 650 + Math.random() * 900 : 6000 + Math.random() * 9000)
     }
 
     function makeStars () {
@@ -87,6 +129,67 @@
       draw(0)
     }
 
+    function drawMeteors (time) {
+      if (reduceMotion.matches || stillMode || meteors.length === 0) return
+      const active = []
+      for (const meteor of meteors) {
+        const elapsed = time - meteor.startTime
+        if (elapsed < 0 || elapsed >= meteor.duration) continue
+        const t = elapsed / meteor.duration
+        // Fast entry with gentle deceleration through the upper atmosphere.
+        const progress = 0.85 * t + 0.15 * (1 - (1 - t) * (1 - t))
+        const fade = t < 0.14
+          ? t / 0.14
+          : Math.pow(1 - (t - 0.14) / 0.86, 1.35)
+        const headX = meteor.startX + meteor.ux * meteor.distance * progress
+        const headY = meteor.startY + meteor.uy * meteor.distance * progress
+        const trailLen = meteor.trailLength * (0.45 + 0.55 * Math.sin(t * Math.PI))
+        // Trail extends strictly opposite the velocity vector (+ux, +uy).
+        const tailX = headX - meteor.ux * trailLen
+        const tailY = headY - meteor.uy * trailLen
+
+        const tailColor = meteor.warm ? 'rgba(216, 184, 137, ' : 'rgba(220, 228, 244, '
+        const headColor = meteor.warm ? 'rgba(247, 232, 204, ' : 'rgba(248, 250, 255, '
+
+        const glowGrad = ctx.createLinearGradient(tailX, tailY, headX, headY)
+        glowGrad.addColorStop(0, tailColor + '0)')
+        glowGrad.addColorStop(0.65, tailColor + (fade * 0.14).toFixed(3) + ')')
+        glowGrad.addColorStop(1, headColor + (fade * 0.34).toFixed(3) + ')')
+        ctx.beginPath()
+        ctx.moveTo(tailX, tailY)
+        ctx.lineTo(headX, headY)
+        ctx.strokeStyle = glowGrad
+        ctx.lineWidth = meteor.width * 2.6
+        ctx.lineCap = 'round'
+        ctx.stroke()
+
+        const coreGrad = ctx.createLinearGradient(tailX, tailY, headX, headY)
+        coreGrad.addColorStop(0, tailColor + '0)')
+        coreGrad.addColorStop(0.55, tailColor + (fade * 0.32).toFixed(3) + ')')
+        coreGrad.addColorStop(1, headColor + (fade * 0.92).toFixed(3) + ')')
+        ctx.beginPath()
+        ctx.moveTo(tailX, tailY)
+        ctx.lineTo(headX, headY)
+        ctx.strokeStyle = coreGrad
+        ctx.lineWidth = meteor.width
+        ctx.lineCap = 'round'
+        ctx.stroke()
+
+        ctx.beginPath()
+        ctx.arc(headX, headY, meteor.width * 3.2, 0, Math.PI * 2)
+        ctx.fillStyle = headColor + (fade * 0.14).toFixed(3) + ')'
+        ctx.fill()
+
+        ctx.beginPath()
+        ctx.arc(headX, headY, meteor.width * 1.1, 0, Math.PI * 2)
+        ctx.fillStyle = headColor + Math.min(1, fade * 0.98).toFixed(3) + ')'
+        ctx.fill()
+
+        active.push(meteor)
+      }
+      meteors = active
+    }
+
     function draw (time) {
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -117,10 +220,23 @@
           ctx.fill()
         }
       }
+
+      drawMeteors(time)
     }
 
     function loop (time) {
-      if (time - lastDraw > 74) {
+      if (animate()) {
+        if (!nextMeteorAt) {
+          scheduleNextMeteor(time, true)
+        } else if (time >= nextMeteorAt) {
+          // Avoid spawning a stale backlog right after tab resume.
+          if (time - nextMeteorAt < 1000) spawnMeteor(time)
+          scheduleNextMeteor(time, false)
+        }
+      }
+
+      const minInterval = meteors.length > 0 ? 15 : 74
+      if (time - lastDraw >= minInterval) {
         draw(time)
         lastDraw = time
       }
@@ -137,29 +253,11 @@
       frame = null
     }
 
-    function scheduleShootingStar () {
-      window.clearTimeout(shootTimer)
-      if (!shootingStar || reduceMotion.matches || stillMode) return
-      shootTimer = window.setTimeout(function () {
-        if (!document.hidden) {
-          shootingStar.style.top = 6 + Math.random() * 22 + '%'
-          shootingStar.style.left = 62 + Math.random() * 24 + '%'
-          shootingStar.classList.remove('is-shooting')
-          void shootingStar.offsetWidth
-          shootingStar.classList.add('is-shooting')
-          window.setTimeout(function () { shootingStar.classList.remove('is-shooting') }, 2000)
-        }
-        scheduleShootingStar()
-      }, 15000 + Math.random() * 13000)
-    }
-
     resize()
-    draw(0)
     start()
 
     resizeHandler = function () {
       resize()
-      if (reduceMotion.matches || stillMode) draw(0)
     }
     pointerHandler = function (event) {
       if (!animate()) return
@@ -169,15 +267,20 @@
     visibilityHandler = function () {
       if (document.hidden) {
         stop()
+        meteors = []
       } else {
+        nextMeteorAt = 0
         start()
       }
     }
     reduceHandler = function () {
       if (reduceMotion.matches) {
         stop()
+        meteors = []
+        nextMeteorAt = 0
         draw(0)
       } else {
+        nextMeteorAt = 0
         start()
       }
     }
@@ -186,11 +289,10 @@
     window.addEventListener('pointermove', pointerHandler, { passive: true })
     document.addEventListener('visibilitychange', visibilityHandler)
     if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', reduceHandler)
-    if (!reduceMotion.matches && !stillMode) scheduleShootingStar()
 
     window.__skyCleanup = function () {
       stop()
-      window.clearTimeout(shootTimer)
+      meteors = []
       window.removeEventListener('resize', resizeHandler)
       window.removeEventListener('pointermove', pointerHandler)
       document.removeEventListener('visibilitychange', visibilityHandler)
