@@ -9,20 +9,29 @@
  */
 ---
 
-<canvas id="sky" aria-hidden="true"></canvas>
-<div class="space-wash" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+<div class="sky-backdrop" transition:persist="sky">
+  <div class="space-wash" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+</div>
 
 <script is:inline data-astro-rerun>
   (function () {
-    if (window.__skyCleanup) window.__skyCleanup()
-
-    const params = new URLSearchParams(window.location.search)
-    const stillMode = params.get('still') === '1'
-    if (stillMode) document.documentElement.classList.add('still')
+    function readStillMode () {
+      return new URLSearchParams(window.location.search).get('still') === '1'
+    }
 
     const canvas = document.getElementById('sky')
     if (!canvas) return
+    if (window.__skyCanvas === canvas && window.__skySync) {
+      window.__skySync()
+      return
+    }
+    if (window.__skyCleanup) window.__skyCleanup()
+
+    let stillMode = readStillMode()
+    if (stillMode) document.documentElement.classList.add('still')
+
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
@@ -358,12 +367,38 @@
       }
     }
 
+    let pageLoadHandler = null
+
+    function sync () {
+      stillMode = readStillMode()
+      document.documentElement.classList.toggle('still', stillMode)
+      targetScrollY = window.scrollY || 0
+      currentScrollY = targetScrollY
+      if (!animate()) {
+        stop()
+        meteors = []
+        nextMeteorAt = 0
+        draw(0, 0)
+      } else if (!frame) {
+        nextMeteorAt = 0
+        lastDraw = 0
+        start()
+      }
+    }
+
+    pageLoadHandler = function () {
+      sync()
+    }
+
     window.addEventListener('resize', resizeHandler)
     window.addEventListener('pointermove', pointerHandler, { passive: true })
     window.addEventListener('scroll', scrollHandler, { passive: true })
     document.addEventListener('visibilitychange', visibilityHandler)
+    document.addEventListener('astro:page-load', pageLoadHandler)
     if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', reduceHandler)
 
+    window.__skyCanvas = canvas
+    window.__skySync = sync
     window.__skyCleanup = function () {
       stop()
       meteors = []
@@ -371,7 +406,10 @@
       window.removeEventListener('pointermove', pointerHandler)
       window.removeEventListener('scroll', scrollHandler)
       document.removeEventListener('visibilitychange', visibilityHandler)
+      document.removeEventListener('astro:page-load', pageLoadHandler)
       if (reduceMotion.removeEventListener) reduceMotion.removeEventListener('change', reduceHandler)
+      window.__skyCanvas = null
+      window.__skySync = null
       window.__skyCleanup = null
     }
   })()

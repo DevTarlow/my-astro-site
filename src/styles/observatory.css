@@ -99,26 +99,41 @@ button {
 
 /* ---------------- Space ---------------- */
 
-#sky {
+.sky-backdrop {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 0;
-  opacity: 0.92;
   pointer-events: none;
-  transition: opacity 700ms ease;
 }
 
 .space-wash {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 700ms ease;
   background:
-    radial-gradient(ellipse 70% 55% at 78% 0%, rgba(85, 101, 136, 0.15), transparent 65%),
-    radial-gradient(ellipse 60% 45% at 8% 35%, rgba(88, 69, 96, 0.09), transparent 70%),
-    radial-gradient(ellipse 95% 60% at 50% 110%, rgba(5, 7, 12, 0.98), transparent 70%);
+    radial-gradient(ellipse 72% 56% at 80% 4%, rgba(85, 101, 136, 0.16), transparent 66%),
+    radial-gradient(ellipse 58% 46% at 10% 38%, rgba(88, 69, 96, 0.1), transparent 70%),
+    linear-gradient(124deg, transparent 22%, rgba(72, 88, 122, 0.065) 45%, rgba(207, 174, 123, 0.025) 54%, transparent 76%),
+    radial-gradient(ellipse 90% 42% at 50% 108%, rgba(5, 7, 12, 0.55), transparent 70%);
+}
+
+body[data-view='essay'] .space-wash,
+body[data-view='about'] .space-wash {
+  opacity: 0.65;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0.92;
+  pointer-events: none;
+  transition: opacity 700ms ease;
 }
 
 .grain {
@@ -3358,7 +3373,8 @@ html.still .portrait-orbit {
     transition: none !important;
   }
 
-  #sky {
+  #sky,
+  .space-wash {
     transition: none;
   }
 }
