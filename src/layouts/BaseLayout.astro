@@ -16,6 +16,8 @@ export interface Props {
   title?: string
   description?: string
   image?: string
+  /** Alt text for the share image; falls back to the page title. */
+  imageAlt?: string
   ogType?: 'website' | 'article' | 'profile'
   /** Emit robots noindex and no canonical (the 404 page). */
   noindex?: boolean
@@ -34,6 +36,7 @@ const {
   title,
   description,
   image,
+  imageAlt,
   ogType = 'website',
   noindex = false,
   publishedTime,
@@ -65,6 +68,12 @@ const ogEntry = image ? getImageEntry(image) : null
 const ogDimensions = image
   ? (ogEntry ? { width: ogEntry.width, height: ogEntry.height } : null)
   : { width: 1200, height: 630 }
+
+// Describe the image rather than restating the title, which is what a reader
+// of the unfurl already has. The generated card keeps its own description.
+const ogImageAlt = image
+  ? (imageAlt || pageTitle)
+  : 'Tarlow, independent developer in the Pacific Northwest'
 
 const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 // `<` is escaped so a post title can never close the script tag early.
@@ -177,7 +186,7 @@ const serialize = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={new URL(Astro.url.pathname, siteUrl)} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={image ? pageTitle : 'Tarlow, independent developer in the Pacific Northwest'} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     {
       ogDimensions && (
         <>
@@ -193,7 +202,7 @@ const serialize = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDesc} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={image ? pageTitle : 'Tarlow, independent developer in the Pacific Northwest'} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     {jsonLdBlocks.map((block) => <script is:inline type="application/ld+json" set:html={serialize(block)} />)}
   </head>
   <body data-view={view} class={bodyClass}>
