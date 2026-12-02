@@ -281,6 +281,9 @@
     }
 
     function drawClouds (time, drift) {
+      // A retained canvas can be asked to draw before resize() has built the
+      // cache, so fall back to building it rather than filling with undefined.
+      if (!cloudGradients.length) makeCloudGradients()
       ctx.save()
       ctx.globalCompositeOperation = 'screen'
       for (let i = 0; i < NEBULA_CLOUDS.length; i++) {
