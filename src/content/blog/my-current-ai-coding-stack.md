@@ -10,11 +10,11 @@ featuredimageAlt: A walnut desk with a laptop showing code, a mechanical keyboar
 draft: false
 ---
 
-It has been a while since my last post about my AI stack, so here is where things sit right now.
+It has been a while since [my last post about my AI stack](/blog/how-my-stack-shifted-again/), so here is where things sit right now.
 
 Most of my day-to-day coding still happens in DeepSeek Harness. The big change lately is that I picked up the Google AI Pro plan during the Black Friday sale for $99.99 for the year (a great deal), and it has been really nice doing work inside Antigravity with Hydrogen and Neon.
 
-For most tasks in Antigravity, I alternate between medium and high reasoning on Hydrogen. If I have something bigger to figure out, like planning a new feature, I switch over to Neon on high. Both models are also really good at writing, so I had them comb back through a lot of my existing content and freshen it up. They also helped me put the final touches, polish, and flow tuning on Moss Photo Studio. That last pass got it ready for launch and made me a lot more confident pushing it live.
+For most tasks in Antigravity, I alternate between medium and high reasoning on Hydrogen. If I have something bigger to figure out, like planning a new feature, I switch over to Neon on high. Both models are also really good at writing, so I had them comb back through a lot of my existing content and freshen it up. They also helped me put the final touches, polish, and flow tuning on [Moss Photo Studio](/projects/moss-photo-studio/). That last pass got it ready for launch and made me a lot more confident [pushing it live](/blog/moss-photo-studio-is-live/).
 
 ## The quota snag
 
