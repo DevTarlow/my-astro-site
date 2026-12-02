@@ -39,6 +39,7 @@
     let height = 0
     let dpr = 1
     let stars = []
+    let cloudGradients = []
     let meteors = []
     let pointerX = 0
     let pointerY = 0
@@ -192,6 +193,19 @@
       })
     }
 
+    // A CanvasGradient is immutable and is evaluated in whatever transform is
+    // current when it is filled, so each cloud's radial gradient can be built
+    // once per resize instead of on every frame.
+    function makeCloudGradients () {
+      cloudGradients = NEBULA_CLOUDS.map(function (cloud) {
+        const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, cloud.rx * width)
+        grad.addColorStop(0, 'rgba(' + cloud.color + ', ' + cloud.alpha.toFixed(3) + ')')
+        grad.addColorStop(0.48, 'rgba(' + cloud.color + ', ' + (cloud.alpha * 0.4).toFixed(3) + ')')
+        grad.addColorStop(1, 'rgba(' + cloud.color + ', 0)')
+        return grad
+      })
+    }
+
     function resize () {
       width = window.innerWidth
       height = window.innerHeight
@@ -201,6 +215,7 @@
       canvas.style.width = width + 'px'
       canvas.style.height = height + 'px'
       makeStars()
+      makeCloudGradients()
       draw(lastDraw || 0, 0)
     }
 
@@ -281,11 +296,7 @@
         ctx.translate(cx, cy)
         ctx.rotate(cloud.rot)
         ctx.scale(1, ry / Math.max(1, rx))
-        const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rx)
-        grad.addColorStop(0, 'rgba(' + cloud.color + ', ' + cloud.alpha.toFixed(3) + ')')
-        grad.addColorStop(0.48, 'rgba(' + cloud.color + ', ' + (cloud.alpha * 0.4).toFixed(3) + ')')
-        grad.addColorStop(1, 'rgba(' + cloud.color + ', 0)')
-        ctx.fillStyle = grad
+        ctx.fillStyle = cloudGradients[i]
         ctx.beginPath()
         ctx.arc(0, 0, rx, 0, Math.PI * 2)
         ctx.fill()
@@ -375,7 +386,9 @@
         draw(time, dt)
         lastDraw = time
       }
-      frame = window.requestAnimationFrame(loop)
+      // Only keep the loop alive while motion is actually wanted, so a missed
+      // visibilitychange or media-query listener cannot leave it spinning.
+      frame = animate() ? window.requestAnimationFrame(loop) : null
     }
 
     function start () {
