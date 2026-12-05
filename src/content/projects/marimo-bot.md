@@ -15,7 +15,7 @@ tags:
 description: >-
   A local-first desktop agent that works inside a folder you choose, keeps
   project memory organized, and delegates writing and growth tasks to bots you
-  configure. Under active development.
+  configure. Paused for now.
 image: /images/marimo-bot-app.png
 ---
 
@@ -53,6 +53,6 @@ If I reject a suggestion, it backs off for about six months and logs the refusal
 
 ## Where it is now
 
-Marimo Bot is at `0.1.0` under active development and I use it daily. Right now only the Linux AppImage has been built and tested; Windows and macOS installers are written but not built yet, and there is no auto-updater or signed public binary yet.
+Marimo Bot is paused at `0.1.0`. I used it daily while it was active, then set it aside to focus on other projects. Only the Linux AppImage was built and tested; the Windows and macOS installers are written but not built, and there is no auto-updater or signed public binary yet.
 
 The source is public on [GitHub](https://github.com/DevTarlow/marimo-bot) under Apache-2.0, the core architecture lives in `docs/harness-v2.md`, and [marimobot.com](https://marimobot.com/) covers the current feature set and rough edges honestly. Most agent tools take an afternoon of config before you can ask a simple question; I wanted one I can open in a folder, customize as I go, and trust to ask before making changes.
