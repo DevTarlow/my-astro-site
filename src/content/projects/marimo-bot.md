@@ -3,7 +3,7 @@ title: Marimo Bot - A Desktop Agent That Grows With You
 pubDate: 2026-10-19
 draft: false
 featured: false
-category: Development
+category: Paused
 github: https://github.com/DevTarlow/marimo-bot
 url: https://marimobot.com/
 tags:
