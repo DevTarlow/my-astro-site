@@ -17,6 +17,9 @@ description: >-
   project memory organized, and delegates writing and growth tasks to bots you
   configure. Paused for now.
 image: /images/marimo-bot-app.png
+notice: >-
+  Marimo Bot is paused at 0.1.0. The source stays public on GitHub and
+  marimobot.com still documents what the current build does.
 ---
 
 When I started building Marimo Bot, I had six projects going at once (CopySprout, Moss Toolbox, Pixel Juice Studio, Handmade Checker, IndieGameScout, and Background Swapper), and each one had its own voice, audience, and backlog. The part I wanted help with first was all the writing and growth work around them, because opening a generic chat window meant re-explaining the product, the buyer, and the tone every single time.
