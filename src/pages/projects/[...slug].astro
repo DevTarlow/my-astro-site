@@ -101,7 +101,7 @@ const jsonLd = {
 
       {
         project.data.image && (
-          <figure class="project-hero">
+          <figure class:list={['project-hero', project.data.imageFit === 'contain' && 'is-contain']}>
             <ContentImage
               src={project.data.image}
               alt={project.data.imageAlt ?? project.data.title.split(' - ')[0]}

@@ -24,6 +24,7 @@ const projects = defineCollection({
     tags: z.array(z.string()),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    imageFit: z.enum(['cover', 'contain']).optional(),
     github: z.string().optional(),
     url: z.string().optional(),
     /** Status line shown as a callout on the project page, e.g. paused or retired. */

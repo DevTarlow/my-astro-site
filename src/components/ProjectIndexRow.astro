@@ -13,7 +13,7 @@ const datetime = project.data.pubDate.toISOString().slice(0, 10)
 ---
 
 <a class="project-row" href={href}>
-  <span class="project-row-thumb" aria-hidden="true">
+  <span class:list={['project-row-thumb', project.data.imageFit === 'contain' && 'is-contain']} aria-hidden="true">
     {
       project.data.image ? (
         <ContentImage

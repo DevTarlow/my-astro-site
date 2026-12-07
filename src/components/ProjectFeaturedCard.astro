@@ -15,7 +15,7 @@ const tags = (project.data.tags ?? []).slice(0, 4)
 <article class="project-feature">
   {
     project.data.image ? (
-      <a href={href} tabindex="-1" aria-hidden="true" class="project-feature-media">
+      <a href={href} tabindex="-1" aria-hidden="true" class:list={['project-feature-media', project.data.imageFit === 'contain' && 'is-contain']}>
         <ContentImage
           src={project.data.image}
           alt=""

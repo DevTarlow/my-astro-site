@@ -14,6 +14,9 @@ tags:
 description: >-
   A 100% local-first desktop companion tuned for MiniCPM5-15B-A2.5B with plain
   Markdown memory, daily notes, and minimal MCP tool support.
+image: /images/marimo-logo.png
+imageAlt: Marimo Bot moss ball logo
+imageFit: contain
 ---
 
 The first version of Marimo Bot was trying to be two apps at once: a multi-bot Electron workspace with specialist roles and handoffs, and a quiet desktop companion that remembers your day-to-day context. Keeping both in one codebase made the app heavier than it needed to be, especially when what I actually wanted on my desk was a fast local companion without cloud APIs or setup bloat.

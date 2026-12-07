@@ -242,7 +242,7 @@ const jsonLd = [
               const workImage = workImages[project.id] ?? project.data.image
               return (
                 <a class="fj-work-row" href={`/projects/${project.id}/`}>
-                  <div class="fj-work-thumb">
+                  <div class:list={['fj-work-thumb', project.data.imageFit === 'contain' && 'is-contain']}>
                     {workImage ? (
                       <ContentImage
                         src={workImage}
