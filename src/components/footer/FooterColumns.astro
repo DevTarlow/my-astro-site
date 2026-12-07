@@ -1,4 +1,6 @@
 ---
+import { SOCIALS } from '../../data/socials'
+
 const year = new Date().getFullYear()
 
 const siteLinks = [
@@ -7,11 +9,8 @@ const siteLinks = [
   { href: '/about/', label: 'About' },
 ]
 
-const elsewhere = [
-  { href: 'https://github.com/DevTarlow/', label: 'GitHub', external: true },
-  { href: 'https://bsky.app/profile/mossaistudio.bsky.social', label: 'Bluesky', external: true },
-  { href: 'https://x.com/MossAIStudio', label: 'X', external: true },
-  { href: 'https://www.youtube.com/@mossaistudio', label: 'YouTube', external: true },
+const elsewhere: Array<{ href: string; label: string; external?: boolean }> = [
+  ...SOCIALS.map(({ href, label }) => ({ href, label, external: true })),
   { href: 'https://mossaistudio.com/', label: 'Moss AI Studio', external: true },
   { href: '/rss.xml', label: 'RSS' },
   { href: 'mailto:tarlow@mossaistudio.com', label: 'Email' },
