@@ -1,61 +1,58 @@
 ---
-title: Marimo Bot - A Desktop Agent That Grows With You
-pubDate: 2026-10-19
+title: Marimo Bot - Local-First Desktop Companion
+pubDate: 2026-12-06
 draft: false
 featured: false
-category: Paused
+category: Development
 github: https://github.com/DevTarlow/marimo-bot
-url: https://marimobot.com/
 tags:
   - agents
   - desktop-app
-  - electron
   - local-first
+  - mcp
   - tool
 description: >-
-  A local-first desktop agent that works inside a folder you choose, keeps
-  project memory organized, and delegates writing and growth tasks to bots you
-  configure. Paused for now.
-image: /images/marimo-bot-app.png
-notice: >-
-  Marimo Bot is paused at 0.1.0. The source stays public on GitHub and
-  marimobot.com still documents what the current build does.
+  A 100% local-first desktop companion tuned for MiniCPM5-15B-A2.5B with plain
+  Markdown memory, daily notes, and minimal MCP tool support.
 ---
 
-When I started building Marimo Bot, I had six projects going at once (CopySprout, Moss Toolbox, Pixel Juice Studio, Handmade Checker, IndieGameScout, and Background Swapper), and each one had its own voice, audience, and backlog. The part I wanted help with first was all the writing and growth work around them, because opening a generic chat window meant re-explaining the product, the buyer, and the tone every single time.
+The first version of Marimo Bot was trying to be two apps at once: a multi-bot Electron workspace with specialist roles and handoffs, and a quiet desktop companion that remembers your day-to-day context. Keeping both in one codebase made the app heavier than it needed to be, especially when what I actually wanted on my desk was a fast local companion without cloud APIs or setup bloat.
 
-So I built Marimo Bot, a desktop app that works inside a folder you choose. Marimo is the main bot I talk to, and I keep specialized bots (Writer, Marketer, Researcher, Coder, Analyst, Personal assistant) with their own instructions, tools, memory, and models. The app doesn't bundle a model or require an account; I point it at DeepSeek, Google Gemini, OpenCode Go, OpenRouter, or a local `llama.cpp` server.
+So I split the two ideas apart and rebuilt Marimo Bot from scratch as a small, 100% local-first companion tuned for OpenBMB `MiniCPM5-15B-A2.5B` (and any local OpenAI-compatible server like `llama.cpp`, LM Studio, or Ollama). There are no cloud API keys, no telemetry, and no token-cost meters.
 
-## The companion stays out of the way
+## The companion window
 
-The floating moss ball sits over my other windows with its own quick chat bar that shares one conversation with the main window, so anything I ask from the corner is waiting when I open the full app.
+Right now, Marimo Bot runs as a local web app that you can install from Chrome, Edge, or Brave as a standalone PWA window and resize into a ~420px corner companion on your desktop.
 
-![The companion window with a short chat, the moss ball sitting above the message box](/images/marimo-bot-companion-ss.png)
+Most chat apps assume a giant cloud model, dump dozens of tools into the prompt, and leave sampling at generic defaults. Marimo Bot is tuned specifically for `MiniCPM5-15B-A2.5B` running on a 12 GB GPU. One-click presets in Settings point it at `:8080` (`llama.cpp`), `:1234` (LM Studio), or `:11434` (Ollama), and a **Thinking** pill in the top bar switches between OpenBMB's recommended sampling parameters per request:
 
-Settings controls answer length, how many messages float above the ball, always-on-top behavior, and click-through mode so the companion never blocks whatever you are reading underneath. I use the main window for longer work and the floating ball for quick questions while I am coding.
+- Thinking OFF (default): `enable_thinking: false`, `temperature: 0.7`, `top_p: 0.80`, `top_k: 20`, `min_p: 0.0`, `presence_penalty: 1.5`
+- Thinking ON: `enable_thinking: true`, `temperature: 1.0`, `top_p: 0.95`, `min_p: 0.0`
 
-## Spaces, memory, and handoffs
+## Plain Markdown memory
 
-Each Space maps to a local folder. The app only reads and writes inside that folder, keeps chats tied to the project, and lists existing markdown files in the Documents drawer.
+Everything the companion knows stays on disk in `data/` as plain Markdown and JSON files you can read or edit in any text editor:
 
-Memory has two layers: general facts about me follow me across Spaces, while project notes stay with the project. Clicking "Not quite" on a reply saves the correction for future chats, and since memory is plain markdown, I can inspect or edit it outside the app.
+- `SOUL.md`: system persona and behavior rules
+- `MEMORY.md`: pinned facts carried across sessions
+- `REMINDERS.md`: a Markdown checklist
+- `notes/YYYY-MM-DD.md`: daily notes, one file per day
+- `settings.json` and `mcp.json`: model endpoint, sampling overrides, theme, and MCP setup
 
-![A chat in the main window, with Marimo writing a new fact to memory while it answers](/images/marimo-bot-chat-screenshot.png)
+Chat history lives in browser `localStorage` (`marimo.chat.history.v1`), and **Wrap up & save note** above the composer summarizes the current thread into today's daily note. Deleting a note or memory file makes the bot forget that item; deleting `data/` resets the app back to starter defaults.
 
-One bot can delegate to another: `ask_agent` asks a helper inside the same thread, while `start_task` spawns a background conversation and posts the result back when done. Delegation depth is capped at one (helpers cannot spawn helpers, up to three per turn) so costs and logs stay predictable.
+## Minimal MCP with per-tool control
 
-## The harness rebuild
+Small local models start picking the wrong tool fast once you hand them too many schemas. Marimo Bot includes built-in tools for notes, pinned memory, and reminders (`jot_note` and friends), plus an MCP client supporting both `stdio` and Streamable HTTP (`tools/list` and `tools/call`).
 
-I rebuilt the core runtime so every turn executes on a frozen, versioned spec over an append-only event log. If you edit a bot's rules while an approval card is waiting, that in-flight turn finishes on the spec it started with instead of mixing old and new rules mid-turn. The previous core had 23 invariants built from real bugs and 1,471 tests, which I am carrying into the new runtime.
+In **Settings -> MCP Servers & Tool Filter**, each tool has its own checkbox so you can keep active tools under ~10 and keep tool calling reliable. New MCP servers default to `requireConfirm: true`, pausing in chat with an **Allow**, **Always allow**, or **Deny** confirmation card before a tool runs.
 
-## Approval-gated learning
+## The rebuild under the hood
 
-Whenever a bot notices a useful fact, drafts a reusable `SKILL.md` procedure, or wants to tweak recall or tool-call limits, the suggestion waits in Learning with the exact quote and reason behind it until I approve.
-
-If I reject a suggestion, it backs off for about six months and logs the refusal in Learning so I can clear it later. When memory hits its limit or a skill goes unused, it can suggest pruning, again waiting for my yes. Bots can never propose edits to their Role, Persona, or app rules, and `run_shell` is never proposed on its own.
+The app is split into a static React 19 + Vite 8 frontend (`web/`) and an Express 5 + TypeScript server (`server/`) with SSE streaming and zero native C++ addons. The server honors `MARIMO_DATA_DIR` so the same codebase can be bundled as a Tauri v2 sidecar later.
 
 ## Where it is now
 
-Marimo Bot is paused at `0.1.0`. I used it daily while it was active, then set it aside to focus on other projects. Only the Linux AppImage was built and tested; the Windows and macOS installers are written but not built, and there is no auto-updater or signed public binary yet.
+Marimo Bot is back in active development at `v0.1.0` and changing quickly in public. There are still rough edges: it does not have a test suite or signed desktop installers yet.
 
-The source is public on [GitHub](https://github.com/DevTarlow/marimo-bot) under Apache-2.0, the core architecture lives in `docs/harness-v2.md`, and [marimobot.com](https://marimobot.com/) covers the current feature set and rough edges honestly. Most agent tools take an afternoon of config before you can ask a simple question; I wanted one I can open in a folder, customize as I go, and trust to ask before making changes.
+The source is public on [GitHub](https://github.com/DevTarlow/marimo-bot) under the MIT license. Most agent tools assume a cloud model and take half an afternoon to configure; I wanted a quiet companion I can keep in the corner of my screen, inspect in plain Markdown, and trust to ask before running external tools.
