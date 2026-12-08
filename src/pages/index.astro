@@ -17,7 +17,6 @@ const selectedProjects = [
   'marimo-bot',
   'moss-photo-studio',
   'background-swapper',
-  'pixel-juice-studio',
 ]
   .map((id) => projectsById.get(id))
   .filter((project): project is NonNullable<typeof project> => Boolean(project))
@@ -36,13 +35,12 @@ const latestTag = (latestPost.data.tags ?? [])[0] ?? 'Field note'
 
 const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0]
 
-// Short editorial lines for the five projects on the home page. The full
+// Short editorial lines for the selected projects on the home page. The full
 // project descriptions live on /projects/.
 const workTaglines: Record<string, string> = {
   'lichen-journal': 'A private, offline desktop journal with local reflection and photo OCR.',
   'moss-photo-studio': 'Turn one product photo into a full listing set and shop copy.',
   'marimo-bot': 'A 100% local-first Tauri desktop companion tuned for small models.',
-  'pixel-juice-studio': 'A browser tool for game juice. One file, nothing to install.',
   'background-swapper': 'A DeepSeek Harness plugin for your own photos.',
 }
 
