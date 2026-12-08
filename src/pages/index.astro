@@ -13,11 +13,11 @@ posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
 const allProjects = await getPublicProjects()
 const projectsById = new Map(allProjects.map((project) => [project.id, project]))
 const selectedProjects = [
-  'moss-photo-studio',
+  'lichen-journal',
   'marimo-bot',
-  'pixel-juice-studio',
+  'moss-photo-studio',
   'background-swapper',
-  'x-buddy',
+  'pixel-juice-studio',
 ]
   .map((id) => projectsById.get(id))
   .filter((project): project is NonNullable<typeof project> => Boolean(project))
@@ -39,18 +39,17 @@ const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0]
 // Short editorial lines for the five projects on the home page. The full
 // project descriptions live on /projects/.
 const workTaglines: Record<string, string> = {
+  'lichen-journal': 'A private, offline desktop journal with local reflection and photo OCR.',
   'moss-photo-studio': 'Turn one product photo into a full listing set and shop copy.',
   'marimo-bot': 'A 100% local-first Tauri desktop companion tuned for small models.',
   'pixel-juice-studio': 'A browser tool for game juice. One file, nothing to install.',
   'background-swapper': 'A DeepSeek Harness plugin for your own photos.',
-  'x-buddy': 'Keyword glow, feed rules, and reply drafts for X.',
 }
 
-// The tiny home row shows one thumbnail per project: Background Swapper gets a
-// softer shot than its hero screenshot, and XBuddy has no hero image at all.
+// Background Swapper gets a softer shot for the tiny home thumbnail than its
+// hero screenshot.
 const workImages: Record<string, string> = {
   'background-swapper': '/images/background-swapper-blurred-space.png',
-  'x-buddy': '/images/x-buddy-popup.png',
 }
 
 // The four threads are the real tags behind the journal. Counts are per tag,
