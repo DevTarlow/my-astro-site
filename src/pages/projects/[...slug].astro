@@ -82,12 +82,28 @@ const jsonLd = {
               )
             }
             {
+              project.data.release && (
+                <a href={project.data.release.url} target="_blank" rel="noopener noreferrer">
+                  {project.data.release.label ?? 'Download beta'} ↗
+                </a>
+              )
+            }
+            {
               project.data.url && (
                 <a href={project.data.url} target="_blank" rel="noopener noreferrer">Visit ↗</a>
               )
             }
           </div>
         </div>
+        {
+          project.data.release && (project.data.release.artifact || project.data.release.sha256) && (
+            <p class="project-release-meta">
+              {project.data.release.artifact && <code>{project.data.release.artifact}</code>}
+              {project.data.release.artifact && project.data.release.sha256 && <span aria-hidden="true"> · </span>}
+              {project.data.release.sha256 && <code>sha256:{project.data.release.sha256}</code>}
+            </p>
+          )
+        }
       </header>
 
       {

@@ -28,6 +28,15 @@ const projects = defineCollection({
     imageFit: z.enum(['cover', 'contain']).optional(),
     github: z.string().optional(),
     url: z.string().optional(),
+    /** Optional release download link and artifact checksum shown beneath project actions. */
+    release: z
+      .object({
+        label: z.string().optional(),
+        url: z.string(),
+        artifact: z.string().optional(),
+        sha256: z.string().optional(),
+      })
+      .optional(),
     /** Status line shown as a callout on the project page, e.g. paused or retired. */
     notice: z.string().optional(),
     featured: z.boolean().optional(),
