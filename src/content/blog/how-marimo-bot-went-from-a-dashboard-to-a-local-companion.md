@@ -3,6 +3,9 @@ title: How Marimo Bot Went From a Dashboard to a Local Companion
 pubDate: 2026-12-07
 draft: false
 tags: [agents, local-first, models]
+featuredimage: /images/marimo-logo.png
+featuredimageAlt: Marimo Bot moss ball logo
+imageFit: contain
 description: >-
   How Marimo Bot moved from a simple dashboard to an agentic dashboard, then
   split into a harness and a companion before settling into a focused local
