@@ -87,7 +87,7 @@ const jsonLd = {
 
       {
         post.data.featuredimage && (
-          <figure class="essay-hero">
+          <figure class:list={['essay-hero', post.data.imageFit === 'contain' && 'is-contain']}>
             <ContentImage
               src={post.data.featuredimage}
               alt={post.data.featuredimageAlt ?? post.data.title}

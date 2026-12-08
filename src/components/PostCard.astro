@@ -21,7 +21,7 @@ const tags = (post.data.tags ?? []).slice(0, 1)
 <article class="post-card">
   {
     image && (
-      <a href={href} tabindex="-1" aria-hidden="true" class="post-card-media">
+      <a href={href} tabindex="-1" aria-hidden="true" class:list={['post-card-media', post.data.imageFit === 'contain' && 'is-contain']}>
         <ContentImage
           src={image}
           alt=""

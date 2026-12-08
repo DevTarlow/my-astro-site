@@ -1918,17 +1918,26 @@ body[data-view='about'] #sky {
 .project-hero.is-contain img,
 .project-feature-media.is-contain img,
 .project-row-thumb.is-contain img,
-.fj-work-thumb.is-contain img {
+.fj-work-thumb.is-contain img,
+.essay-hero.is-contain img,
+.fj-feature-media.is-contain img,
+.post-card-media.is-contain img {
   object-fit: contain;
   background: var(--panel);
 }
 
-.project-hero.is-contain img {
+.project-hero.is-contain img,
+.essay-hero.is-contain img {
   padding: clamp(24px, 4vw, 48px);
 }
 
-.project-feature-media.is-contain img {
+.project-feature-media.is-contain img,
+.fj-feature-media.is-contain img {
   padding: 18px;
+}
+
+.post-card-media.is-contain img {
+  padding: 8px;
 }
 
 .project-row-thumb.is-contain img,

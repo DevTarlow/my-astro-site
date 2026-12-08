@@ -11,6 +11,7 @@ const blog = defineCollection({
     tags: z.array(z.string()),
     featuredimage: z.string().optional(),
     featuredimageAlt: z.string().optional(),
+    imageFit: z.enum(['cover', 'contain']).optional(),
     draft: z.boolean().optional(),
   }),
 })

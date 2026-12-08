@@ -181,7 +181,7 @@ const jsonLd = [
         </div>
 
         <a class="fj-feature" href={`/blog/${latestPost.id}/`}>
-          <div class="fj-feature-media">
+          <div class:list={['fj-feature-media', latestPost.data.imageFit === 'contain' && 'is-contain']}>
             {
               latestPost.data.featuredimage ? (
                 <ContentImage

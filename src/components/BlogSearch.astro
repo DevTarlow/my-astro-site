@@ -23,6 +23,7 @@ const postsData = sorted.map((post) => ({
   datetime: post.data.pubDate.toISOString().slice(0, 10),
   tags: post.data.tags ?? [],
   thumb: thumbFor(post.data.featuredimage),
+  imageFit: post.data.imageFit,
 }))
 ---
 
@@ -113,7 +114,8 @@ const postsData = sorted.map((post) => ({
       function resultHtml (post) {
         let html = '<article class="post-card">'
         if (post.thumb) {
-          html += '<a href="/blog/' + post.id + '/" tabindex="-1" aria-hidden="true" class="post-card-media">' +
+          const mediaClass = 'post-card-media' + (post.imageFit === 'contain' ? ' is-contain' : '')
+          html += '<a href="/blog/' + post.id + '/" tabindex="-1" aria-hidden="true" class="' + mediaClass + '">' +
             '<img src="' + escapeHtml(post.thumb.url) + '" width="' + post.thumb.w + '" height="' + post.thumb.h +
             '" alt="" loading="lazy" decoding="async" /></a>'
         }
