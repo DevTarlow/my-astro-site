@@ -1,0 +1,755 @@
+---
+import ContentImage from './ContentImage.astro'
+import { SOCIALS } from '../data/socials'
+
+/**
+ * Interactive Astronaut Tarlow centerpiece for the home hero.
+ *
+ * Choreography (Option 1 - Orbital Entry & Moon Meditation):
+ * 1. Drifts in from the upper-left of the hero across the night sky.
+ * 2. Playfully nudges "writing" in the hero headline with spring-damper physics.
+ * 3. Fires brass-gold and pale-blue RCS thruster particles to arc over to the
+ *    mossy lunar planetoid on the right.
+ * 4. Cross-fades smoothly into cross-legged lotus meditation above the moon.
+ *
+ * Progressive enhancement & safety:
+ * - Renders statically in lotus meditation over the moon when JS is absent,
+ *   `?still=1` is active, or `prefers-reduced-motion: reduce` is enabled.
+ * - Cleans up its rAF loop and listeners via `window.__heroAstroCleanup` so
+ *   Astro View Transitions (`<ClientRouter />`) never leak frames or handlers.
+ */
+---
+
+<canvas class="fj-astro-canvas" id="fj-astro-canvas" aria-hidden="true"></canvas>
+
+<div class="fj-astro-flight-layer">
+  <button
+    type="button"
+    class="fj-astro-actor is-meditating is-static"
+    id="fj-astro-actor"
+    aria-label="Astronaut Tarlow meditating on the moon. Activate for a rocket micro-boost."
+  >
+    <span class="fj-astro-sprite fj-astro-sprite-fly">
+      <ContentImage
+        src="/images/tarlow-astro-fly.png"
+        alt=""
+        sizes="(max-width: 860px) 160px, 210px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </span>
+    <span class="fj-astro-sprite fj-astro-sprite-meditate">
+      <ContentImage
+        src="/images/tarlow-astro-meditate.png"
+        alt="Illustrated Astronaut Tarlow meditating peacefully above a mossy moon"
+        sizes="(max-width: 860px) 160px, 210px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </span>
+  </button>
+</div>
+
+<div class="fj-astro-dock">
+  <div class="fj-moon-stage" id="fj-moon-stage">
+    <svg
+      class="fj-moon-svg"
+      viewBox="0 0 300 318"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="fjMoonGlow" cx="50%" cy="56%" r="48%">
+          <stop offset="0%" stop-color="#cfae7b" stop-opacity="0.22" />
+          <stop offset="50%" stop-color="#9db4ac" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#05070c" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="fjMoonBody" cx="38%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#3c4559" />
+          <stop offset="46%" stop-color="#1e2534" />
+          <stop offset="86%" stop-color="#101520" />
+          <stop offset="100%" stop-color="#090c13" />
+        </radialGradient>
+        <radialGradient id="fjMoonRim" cx="50%" cy="0%" r="78%">
+          <stop offset="0%" stop-color="#e7c796" stop-opacity="0.46" />
+          <stop offset="44%" stop-color="#9db4ac" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#090c13" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="fjMeditateHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e7c796" stop-opacity="0.26" />
+          <stop offset="56%" stop-color="#9db4ac" stop-opacity="0.11" />
+          <stop offset="100%" stop-color="#05070c" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Soft planetary glow -->
+      <circle cx="150" cy="176" r="136" fill="url(#fjMoonGlow)" />
+
+      <!-- Rotating brass observatory ring -->
+      <g class="fj-moon-orbit-ring">
+        <circle
+          cx="150"
+          cy="176"
+          r="122"
+          fill="none"
+          stroke="#cfae7b"
+          stroke-opacity="0.22"
+          stroke-width="0.9"
+          stroke-dasharray="2 6"
+        />
+        <circle cx="150" cy="54" r="2.6" fill="#e7c796" />
+        <circle cx="256" cy="236" r="1.9" fill="#9db4ac" />
+      </g>
+
+      <!-- Tilted orbital ellipse -->
+      <ellipse
+        cx="150"
+        cy="208"
+        rx="128"
+        ry="30"
+        fill="none"
+        stroke="#cfae7b"
+        stroke-opacity="0.22"
+        stroke-width="0.9"
+        transform="rotate(-10 150 208)"
+      />
+
+      <!-- Soft aura behind meditating astronaut -->
+      <circle
+        id="fj-meditate-aura"
+        cx="150"
+        cy="122"
+        r="72"
+        fill="url(#fjMeditateHalo)"
+        opacity="0.82"
+      />
+
+      <!-- Sculpted lunar planetoid with subtle PNW moss ridge -->
+      <g transform="translate(0, 14)">
+        <circle
+          cx="150"
+          cy="220"
+          r="82"
+          fill="url(#fjMoonBody)"
+          stroke="rgba(231, 199, 150, 0.28)"
+          stroke-width="1"
+        />
+        <circle cx="150" cy="220" r="81" fill="url(#fjMoonRim)" />
+
+        <!-- Subtle craters -->
+        <ellipse
+          cx="112"
+          cy="210"
+          rx="15"
+          ry="8.5"
+          fill="#0d111a"
+          fill-opacity="0.56"
+          stroke="rgba(239, 232, 219, 0.08)"
+          stroke-width="0.8"
+          transform="rotate(-10 112 210)"
+        />
+        <ellipse
+          cx="188"
+          cy="218"
+          rx="19"
+          ry="10.5"
+          fill="#0d111a"
+          fill-opacity="0.52"
+          stroke="rgba(239, 232, 219, 0.07)"
+          stroke-width="0.8"
+          transform="rotate(8 188 218)"
+        />
+        <ellipse cx="148" cy="254" rx="12" ry="6.5" fill="#0d111a" fill-opacity="0.5" />
+        <circle cx="170" cy="189" r="5" fill="#0d111a" fill-opacity="0.45" />
+        <circle cx="128" cy="238" r="4" fill="#0d111a" fill-opacity="0.45" />
+
+        <!-- Subtle luminous moss tufts along the lunar ridge (Moss AI Studio nod) -->
+        <g opacity="0.9">
+          <path
+            d="M100 163 Q109 155 120 158 Q127 151 135 156"
+            fill="none"
+            stroke="#9db4ac"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M167 155 Q177 149 186 157 Q195 155 202 163"
+            fill="none"
+            stroke="#9db4ac"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <circle cx="110" cy="156" r="2.2" fill="#9db4ac" />
+          <circle cx="179" cy="153" r="2" fill="#9db4ac" />
+          <circle cx="191" cy="157" r="1.6" fill="#e7c796" />
+        </g>
+
+        <!-- Dynamic shadow under levitating astronaut -->
+        <ellipse
+          id="fj-lunar-shadow"
+          cx="150"
+          cy="155"
+          rx="36"
+          ry="7.5"
+          fill="#05070c"
+          fill-opacity="0.68"
+        />
+      </g>
+    </svg>
+  </div>
+
+  <div class="fj-astro-controls" id="fj-astro-controls">
+    <button type="button" class="fj-astro-btn" id="fj-astro-boost">Micro-boost</button>
+    <button type="button" class="fj-astro-btn" id="fj-astro-replay">Replay arrival</button>
+  </div>
+
+  <div class="fj-astro-caption">
+    <span>Tarlow</span>
+    <span>Portland, Oregon</span>
+  </div>
+
+  <div class="fj-portrait-socials">
+    {
+      SOCIALS.map((social) => (
+        <a
+          href={social.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={social.ariaLabel}
+        >
+          {social.id === 'github' && (
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+          )}
+          {social.id === 'bluesky' && (
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="15" viewBox="0 0 600 530" fill="currentColor" aria-hidden="true">
+              <path d="M135.72 44.03C202.216 93.951 274.842 195.287 300 249.844c25.158-54.557 97.784-155.893 164.28-205.814C512.227 1.244 600-26.116 600 59.393c0 19.285-11.292 161.953-17.918 185.119-23.002 80.367-106.823 100.882-181.354 88.453 130.324 22.186 163.455 95.542 91.884 168.936-135.943 139.324-195.473-34.988-210.777-79.592-2.824-8.256-4.147-12.115-4.147-8.772 0-3.343-1.323-.516-4.147 8.772-15.304 44.604-74.834 218.916-210.777 79.592-71.571-73.394-38.44-146.75 91.884-168.936-74.531 12.429-158.352-8.086-181.354-88.453C11.292 221.346 0 78.678 0 59.393 0-26.116 87.773-1.244 135.72 44.03Z" />
+            </svg>
+          )}
+          {social.id === 'x' && (
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          )}
+          {social.id === 'youtube' && (
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          )}
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<script is:inline data-astro-rerun>
+  (function () {
+    if (window.__heroAstroCleanup) {
+      window.__heroAstroCleanup()
+    }
+
+    const hero = document.querySelector('.fj-hero')
+    const canvas = document.getElementById('fj-astro-canvas')
+    const actorEl = document.getElementById('fj-astro-actor')
+    const moonStage = document.getElementById('fj-moon-stage')
+    const shadowEl = document.getElementById('fj-lunar-shadow')
+    const auraEl = document.getElementById('fj-meditate-aura')
+    const boostBtn = document.getElementById('fj-astro-boost')
+    const replayBtn = document.getElementById('fj-astro-replay')
+
+    if (!hero || !canvas || !actorEl || !moonStage) return
+
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const wordEls = Array.from(hero.querySelectorAll('.fj-hero-word'))
+
+    function isStillMode () {
+      return (
+        document.documentElement.classList.contains('still') ||
+        new URLSearchParams(window.location.search).get('still') === '1'
+      )
+    }
+
+    function shouldAnimate () {
+      return !reduceMotion.matches && !isStillMode() && !document.hidden
+    }
+
+    let heroW = 0
+    let heroH = 0
+    let dpr = 1
+    let frame = null
+    let lastTime = 0
+    let particles = []
+
+    const words = wordEls.map(function (el) {
+      return {
+        el: el,
+        x: 0,
+        y: 0,
+        rot: 0,
+        vx: 0,
+        vy: 0,
+        vrot: 0,
+        glow: 0,
+        lastBumpAt: 0,
+      }
+    })
+
+    const state = {
+      x: 0,
+      y: 0,
+      rot: 0,
+      scale: 1,
+      phase: 'meditate', // 'intro' | 'meditate' | 'hop'
+      phaseTime: 0,
+      bumpedIntro: false,
+      pose: 'meditate',
+    }
+
+    function getMoonPerch () {
+      const heroRect = hero.getBoundingClientRect()
+      const moonRect = moonStage.getBoundingClientRect()
+      return {
+        x: moonRect.left - heroRect.left + moonRect.width * 0.5,
+        y: moonRect.top - heroRect.top + moonRect.height * 0.33,
+      }
+    }
+
+    function getWordCenter (idx) {
+      const el = wordEls[idx]
+      if (!el) return null
+      const heroRect = hero.getBoundingClientRect()
+      const r = el.getBoundingClientRect()
+      return {
+        x: r.left - heroRect.left + r.width * 0.5,
+        y: r.top - heroRect.top + r.height * 0.5,
+      }
+    }
+
+    function setPose (pose) {
+      if (state.pose === pose) return
+      state.pose = pose
+      actorEl.classList.toggle('is-flying', pose === 'fly')
+      actorEl.classList.toggle('is-meditating', pose === 'meditate')
+    }
+
+    function applyActorTransform () {
+      actorEl.style.transform =
+        'translate3d(' +
+        state.x.toFixed(1) +
+        'px, ' +
+        state.y.toFixed(1) +
+        'px, 0) rotate(' +
+        state.rot.toFixed(2) +
+        'deg) scale(' +
+        state.scale.toFixed(3) +
+        ')'
+    }
+
+    function resize () {
+      const rect = hero.getBoundingClientRect()
+      heroW = Math.max(1, rect.width)
+      heroH = Math.max(1, rect.height)
+      dpr = Math.min(2, window.devicePixelRatio || 1)
+      canvas.width = Math.round(heroW * dpr)
+      canvas.height = Math.round(heroH * dpr)
+      canvas.style.width = heroW + 'px'
+      canvas.style.height = heroH + 'px'
+
+      const perch = getMoonPerch()
+      if (!shouldAnimate() || state.phase === 'meditate') {
+        state.x = perch.x
+        state.y = perch.y - 4
+        state.rot = 0
+        state.scale = 1
+        applyActorTransform()
+      }
+    }
+
+    function spawnThruster (x, y, dirX, dirY, count) {
+      if (!shouldAnimate()) return
+      for (let i = 0; i < count; i++) {
+        const spreadX = (Math.random() - 0.5) * 0.9
+        const spreadY = (Math.random() - 0.5) * 0.7
+        const speed = 1.1 + Math.random() * 2.2
+        const warm = Math.random() < 0.64
+        particles.push({
+          x: x + (Math.random() - 0.5) * 14,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: dirX * speed + spreadX,
+          vy: dirY * speed + spreadY,
+          r: 2.0 + Math.random() * 3.1,
+          life: 1,
+          decay: 0.024 + Math.random() * 0.02,
+          color: warm ? '231, 199, 150' : '162, 202, 255',
+        })
+      }
+    }
+
+    function spawnSparkBurst (x, y, color, count) {
+      if (!shouldAnimate()) return
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.45
+        const speed = 1.0 + Math.random() * 2.4
+        particles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.3 + Math.random() * 2.0,
+          life: 1,
+          decay: 0.02 + Math.random() * 0.018,
+          color: color,
+        })
+      }
+    }
+
+    function spawnMeditateMote (x, y) {
+      if (!shouldAnimate() || Math.random() > 0.14) return
+      particles.push({
+        x: x + (Math.random() - 0.5) * 86,
+        y: y + 26 + Math.random() * 26,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.32 - Math.random() * 0.42,
+        r: 1.1 + Math.random() * 1.7,
+        life: 1,
+        decay: 0.009 + Math.random() * 0.008,
+        color: Math.random() < 0.56 ? '157, 180, 172' : '231, 199, 150',
+      })
+    }
+
+    function bumpWord (idx, ix, iy, irot) {
+      const w = words[idx]
+      if (!w || !shouldAnimate()) return
+      const now = performance.now()
+      if (now - w.lastBumpAt < 260) return
+      w.lastBumpAt = now
+      w.vx += ix
+      w.vy += iy
+      w.vrot += irot
+      w.glow = 1
+      w.el.classList.add('is-bumped')
+      const wc = getWordCenter(idx)
+      if (wc) spawnSparkBurst(wc.x, wc.y, '231, 199, 150', 11)
+    }
+
+    function easeInOutCubic (t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+    }
+
+    function settleStatic () {
+      const perch = getMoonPerch()
+      state.phase = 'meditate'
+      state.phaseTime = 0
+      state.x = perch.x
+      state.y = perch.y - 4
+      state.rot = 0
+      state.scale = 1
+      particles = []
+      setPose('meditate')
+      actorEl.classList.remove('is-static')
+      applyActorTransform()
+      if (shadowEl) shadowEl.setAttribute('fill-opacity', '0.68')
+      if (auraEl) auraEl.setAttribute('opacity', '0.82')
+      for (const w of words) {
+        w.x = w.y = w.rot = w.vx = w.vy = w.vrot = w.glow = 0
+        w.el.style.transform = ''
+        w.el.classList.remove('is-bumped')
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+    }
+
+    function startArrival () {
+      if (!shouldAnimate()) {
+        settleStatic()
+        return
+      }
+      particles = []
+      state.phase = 'intro'
+      state.phaseTime = 0
+      state.bumpedIntro = false
+      state.x = -56
+      state.y = 44
+      state.rot = 14
+      state.scale = 0.94
+      setPose('fly')
+      actorEl.classList.remove('is-static')
+      applyActorTransform()
+      startLoop()
+    }
+
+    function triggerHop () {
+      if (!shouldAnimate()) return
+      const perch = getMoonPerch()
+      state.phase = 'hop'
+      state.phaseTime = 0
+      setPose('fly')
+      spawnThruster(perch.x - 16, perch.y + 42, -0.35, 1.8, 12)
+      startLoop()
+    }
+
+    function tick (now) {
+      if (!shouldAnimate()) {
+        stopLoop()
+        settleStatic()
+        return
+      }
+
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016
+      lastTime = now
+
+      const perch = getMoonPerch()
+      const writingCenter = getWordCenter(3) || { x: heroW * 0.26, y: heroH * 0.42 }
+
+      if (state.phase === 'intro') {
+        state.phaseTime += dt
+        const duration = heroW < 700 ? 2.8 : 3.25
+        const t = Math.min(1, state.phaseTime / duration)
+
+        if (t < 0.42) {
+          const p = easeInOutCubic(t / 0.42)
+          const startX = -56
+          const startY = Math.max(24, writingCenter.y - 90)
+          const hitX = writingCenter.x + 8
+          const hitY = writingCenter.y - 42
+          state.x = startX + (hitX - startX) * p
+          state.y = startY + (hitY - startY) * p - Math.sin(p * Math.PI) * 16
+          state.rot = 15 * (1 - p * 0.45)
+          state.scale = 0.94 + 0.06 * p
+          if (Math.random() < 0.5) {
+            spawnThruster(state.x - 36, state.y + 38, -1.5, 0.55, 2)
+          }
+        } else {
+          if (!state.bumpedIntro) {
+            state.bumpedIntro = true
+            bumpWord(3, -3.4, 5.2, -8.5)
+            bumpWord(4, 1.9, 2.3, 3.8)
+            spawnThruster(state.x - 32, state.y + 44, -1.7, 1.1, 10)
+          }
+          const p = easeInOutCubic((t - 0.42) / 0.58)
+          const fromX = writingCenter.x + 8
+          const fromY = writingCenter.y - 42
+          const ctrlX = (fromX + perch.x) * 0.52
+          const ctrlY = Math.min(fromY, perch.y) - (heroW < 700 ? 54 : 92)
+          const inv = 1 - p
+          state.x = inv * inv * fromX + 2 * inv * p * ctrlX + p * p * perch.x
+          state.y = inv * inv * fromY + 2 * inv * p * ctrlY + p * p * perch.y
+          state.rot = (1 - p) * 14 * Math.cos(p * Math.PI)
+          state.scale = 1
+          if (p < 0.86 && Math.random() < 0.72) {
+            spawnThruster(state.x - 30, state.y + 42, -1.0, 1.35, 2)
+          }
+        }
+
+        if (t >= 1) {
+          state.phase = 'meditate'
+          state.phaseTime = 0
+          setPose('meditate')
+          spawnSparkBurst(perch.x, perch.y + 38, '157, 180, 172', 12)
+        }
+      } else if (state.phase === 'hop') {
+        state.phaseTime += dt
+        const t = Math.min(1, state.phaseTime / 1.45)
+        const arc = Math.sin(t * Math.PI)
+        state.x = perch.x + Math.sin(t * Math.PI * 2) * 14
+        state.y = perch.y - arc * 58
+        state.rot = Math.sin(t * Math.PI * 2) * 10
+        state.scale = 1
+        if (t < 0.55) {
+          spawnThruster(state.x - 24, state.y + 48, -0.3, 1.7, 2)
+        }
+        if (t >= 1) {
+          state.phase = 'meditate'
+          state.phaseTime = 0
+          setPose('meditate')
+          spawnSparkBurst(perch.x, perch.y + 36, '231, 199, 150', 8)
+        }
+      } else {
+        const bob = Math.sin(now * 0.0021) * 7
+        state.x += (perch.x - state.x) * 0.1
+        state.y += (perch.y - 4 + bob - state.y) * 0.1
+        state.rot += (Math.sin(now * 0.0013) * 1.9 - state.rot) * 0.1
+        state.scale += (1 - state.scale) * 0.1
+        spawnMeditateMote(state.x, state.y)
+      }
+
+      applyActorTransform()
+
+      // Dynamic shadow & meditation aura based on proximity to moon
+      const dist = Math.hypot(state.x - perch.x, state.y - perch.y)
+      if (shadowEl) {
+        const op = Math.max(0.1, 0.68 - dist / 240)
+        const rx = Math.max(18, 36 - dist * 0.08)
+        shadowEl.setAttribute('fill-opacity', op.toFixed(2))
+        shadowEl.setAttribute('rx', rx.toFixed(1))
+      }
+      if (auraEl) {
+        auraEl.setAttribute('opacity', dist < 64 ? '0.84' : '0.18')
+      }
+
+      // Spring-damper physics on headline words
+      for (const w of words) {
+        w.vx = (w.vx - w.x * 0.14) * 0.78
+        w.vy = (w.vy - w.y * 0.14) * 0.78
+        w.vrot = (w.vrot - w.rot * 0.14) * 0.78
+        w.x += w.vx
+        w.y += w.vy
+        w.rot += w.vrot
+
+        if (w.glow > 0) {
+          w.glow = Math.max(0, w.glow - dt * 1.6)
+          if (w.glow === 0) w.el.classList.remove('is-bumped')
+        }
+
+        if (Math.abs(w.x) + Math.abs(w.y) + Math.abs(w.rot) > 0.04) {
+          w.el.style.transform =
+            'translate3d(' +
+            w.x.toFixed(2) +
+            'px, ' +
+            w.y.toFixed(2) +
+            'px, 0) rotate(' +
+            w.rot.toFixed(2) +
+            'deg)'
+        } else {
+          w.el.style.transform = ''
+        }
+      }
+
+      // Draw particles on transparent hero canvas
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.scale(dpr, dpr)
+
+      const alive = []
+      for (const p of particles) {
+        p.x += p.vx
+        p.y += p.vy
+        p.life -= p.decay
+        if (p.life <= 0) continue
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.r * (0.4 + p.life * 0.65), 0, Math.PI * 2)
+        ctx.fillStyle = 'rgba(' + p.color + ', ' + (p.life * 0.82).toFixed(3) + ')'
+        ctx.fill()
+        alive.push(p)
+      }
+      particles = alive
+
+      frame = window.requestAnimationFrame(tick)
+    }
+
+    function startLoop () {
+      if (!shouldAnimate() || frame) return
+      lastTime = 0
+      frame = window.requestAnimationFrame(tick)
+    }
+
+    function stopLoop () {
+      if (frame) window.cancelAnimationFrame(frame)
+      frame = null
+    }
+
+    // Event handlers
+    const onActorClick = function (e) {
+      e.stopPropagation()
+      triggerHop()
+    }
+    const onMoonClick = function () {
+      triggerHop()
+    }
+    const onBoostClick = function (e) {
+      e.stopPropagation()
+      triggerHop()
+    }
+    const onReplayClick = function (e) {
+      e.stopPropagation()
+      startArrival()
+    }
+    const onResize = function () {
+      resize()
+    }
+    const resizeObserver =
+      typeof ResizeObserver === 'function'
+        ? new ResizeObserver(function () {
+            resize()
+          })
+        : null
+    if (resizeObserver) {
+      resizeObserver.observe(hero)
+      resizeObserver.observe(moonStage)
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        if (window.__heroAstroCleanup) resize()
+      })
+    }
+    const onVisibility = function () {
+      if (document.hidden) {
+        stopLoop()
+      } else if (shouldAnimate()) {
+        startLoop()
+      }
+    }
+    const onReduceChange = function () {
+      if (shouldAnimate()) {
+        startLoop()
+      } else {
+        stopLoop()
+        settleStatic()
+      }
+    }
+
+    const wordListeners = wordEls.map(function (el, idx) {
+      const fn = function () {
+        if (!shouldAnimate()) return
+        bumpWord(idx, (Math.random() - 0.5) * 2.0, -2.0, (Math.random() - 0.5) * 4.5)
+      }
+      el.addEventListener('pointerenter', fn)
+      return { el: el, fn: fn }
+    })
+
+    actorEl.addEventListener('click', onActorClick)
+    moonStage.addEventListener('click', onMoonClick)
+    if (boostBtn) boostBtn.addEventListener('click', onBoostClick)
+    if (replayBtn) replayBtn.addEventListener('click', onReplayClick)
+    window.addEventListener('resize', onResize)
+    document.addEventListener('visibilitychange', onVisibility)
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onReduceChange)
+
+    const onBeforeSwap = function () {
+      if (window.__heroAstroCleanup) window.__heroAstroCleanup()
+    }
+    document.addEventListener('astro:before-swap', onBeforeSwap, { once: true })
+
+    // Sync `html.still` before measuring layout so hidden controls don't shift perch coordinates
+    if (isStillMode()) {
+      document.documentElement.classList.add('still')
+    }
+
+    // Initial layout & start
+    resize()
+    if (shouldAnimate()) {
+      startArrival()
+    } else {
+      settleStatic()
+    }
+
+    window.__heroAstroCleanup = function () {
+      stopLoop()
+      actorEl.removeEventListener('click', onActorClick)
+      moonStage.removeEventListener('click', onMoonClick)
+      if (boostBtn) boostBtn.removeEventListener('click', onBoostClick)
+      if (replayBtn) replayBtn.removeEventListener('click', onReplayClick)
+      window.removeEventListener('resize', onResize)
+      if (resizeObserver) resizeObserver.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
+      if (reduceMotion.removeEventListener) reduceMotion.removeEventListener('change', onReduceChange)
+      for (const item of wordListeners) {
+        item.el.removeEventListener('pointerenter', item.fn)
+      }
+      window.__heroAstroCleanup = null
+    }
+  })()
+</script>

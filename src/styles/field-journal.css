@@ -339,15 +339,29 @@ body[data-view='about'] #sky {
 }
 
 .fj-hero {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(230px, 0.62fr);
+  grid-template-columns: minmax(0, 1.32fr) minmax(260px, 0.72fr);
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
   padding: clamp(58px, 9vw, 112px) 0 clamp(56px, 8vw, 92px);
 }
 
 .fj-hero-copy {
+  position: relative;
+  z-index: 2;
   min-width: 0;
+}
+
+.fj-hero-word {
+  display: inline-block;
+  transform-origin: center 65%;
+  will-change: transform, text-shadow;
+  transition: text-shadow 220ms ease;
+}
+
+.fj-hero-word.is-bumped {
+  text-shadow: 0 0 24px rgba(231, 199, 150, 0.52);
 }
 
 .fj-eyebrow {
@@ -412,40 +426,175 @@ body[data-view='about'] #sky {
   white-space: nowrap;
 }
 
-.fj-portrait-block {
-  width: min(100%, 240px);
-  justify-self: end;
-}
-
-.fj-portrait {
-  position: relative;
-  margin: 0;
-}
-
-.fj-portrait::before {
-  content: '';
+.fj-astro-canvas {
   position: absolute;
-  inset: -18px -22px 38px -22px;
-  border: 1px solid rgba(207, 174, 123, 0.2);
-  border-radius: 50% 50% 4px 4px / 42% 42% 4px 4px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
   pointer-events: none;
 }
 
-.fj-portrait img {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 0.85;
-  object-fit: cover;
-  object-position: 50% 38%;
-  border-radius: 50% 50% 3px 3px / 42% 42% 3px 3px;
-  filter: grayscale(0.28) sepia(0.1) contrast(1.03) brightness(0.84);
+.fj-astro-flight-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
 }
 
-.fj-portrait figcaption {
+.fj-astro-actor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 174px;
+  height: 202px;
+  margin-left: -87px;
+  margin-top: -101px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+  filter: drop-shadow(0 16px 26px rgba(3, 4, 9, 0.65));
+}
+
+.fj-astro-actor.is-static {
+  left: auto;
+  right: 148px;
+  top: 50%;
+  transform: translate(50%, -62%);
+}
+
+.fj-astro-sprite {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 220ms ease,
+    transform 240ms ease;
+}
+
+.fj-astro-sprite img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fj-astro-sprite-fly {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.fj-astro-sprite-meditate {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fj-astro-actor.is-flying .fj-astro-sprite-fly {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fj-astro-actor.is-flying .fj-astro-sprite-meditate {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.fj-astro-dock {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 296px);
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fj-moon-stage {
+  position: relative;
+  width: 100%;
+  max-width: 296px;
+  aspect-ratio: 300 / 318;
+  cursor: pointer;
+}
+
+.fj-moon-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes fjMoonOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fj-moon-orbit-ring {
+  transform-origin: 150px 176px;
+  animation: fjMoonOrbit 72s linear infinite;
+}
+
+html.still .fj-moon-orbit-ring {
+  animation: none;
+}
+
+.fj-astro-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.fj-astro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: rgba(9, 12, 19, 0.62);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.fj-astro-btn:hover,
+.fj-astro-btn:focus-visible {
+  border-color: rgba(207, 174, 123, 0.52);
+  background: rgba(207, 174, 123, 0.09);
+  color: var(--brass-bright);
+}
+
+html.still .fj-astro-controls {
+  display: none;
+}
+
+.fj-astro-caption {
+  width: 100%;
+  max-width: 260px;
   display: flex;
   justify-content: space-between;
   gap: 14px;
-  margin-top: 15px;
+  margin-top: 14px;
   padding-top: 11px;
   border-top: 1px solid var(--line-soft);
   color: var(--muted);
@@ -453,7 +602,7 @@ body[data-view='about'] #sky {
   line-height: 1.5;
 }
 
-.fj-portrait figcaption span:last-child {
+.fj-astro-caption span:last-child {
   color: var(--faint);
   text-align: right;
 }
@@ -2051,14 +2200,24 @@ body[data-view='about'] #sky {
     padding-top: 48px;
   }
 
-  .fj-portrait-block {
-    width: 190px;
-    justify-self: start;
-    margin-left: 8px;
+  .fj-astro-dock {
+    width: min(100%, 272px);
+    justify-self: center;
   }
 
-  .fj-portrait::before {
-    inset: -12px -14px 30px -14px;
+  .fj-astro-actor {
+    width: 154px;
+    height: 180px;
+    margin-left: -77px;
+    margin-top: -90px;
+  }
+
+  .fj-astro-actor.is-static {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 146px;
+    transform: translate(-50%, 0);
   }
 
   .fj-feature {
@@ -2391,5 +2550,13 @@ body[data-view='about'] #sky {
   .fj-work-row:hover .fj-work-thumb img,
   .post-card:hover .post-card-media img {
     transform: none;
+  }
+
+  .fj-moon-orbit-ring {
+    animation: none;
+  }
+
+  .fj-astro-controls {
+    display: none;
   }
 }
