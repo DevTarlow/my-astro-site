@@ -2244,8 +2244,8 @@ html.still .fj-moon-stage {
     left: 50%;
     right: auto;
     top: auto;
-    bottom: 146px;
-    transform: translate(-50%, 0);
+    bottom: calc(234px + clamp(56px, 8vw, 92px));
+    transform: none;
   }
 
   .fj-feature {
