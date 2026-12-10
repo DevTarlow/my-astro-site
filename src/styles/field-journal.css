@@ -588,6 +588,12 @@ html.still .fj-astro-controls {
   display: none;
 }
 
+html.still .fj-astro-actor,
+html.still .fj-moon-stage {
+  pointer-events: none;
+  cursor: default;
+}
+
 .fj-astro-caption {
   width: 100%;
   max-width: 260px;
@@ -2558,5 +2564,11 @@ html.still .fj-astro-controls {
 
   .fj-astro-controls {
     display: none;
+  }
+
+  .fj-astro-actor,
+  .fj-moon-stage {
+    pointer-events: none;
+    cursor: default;
   }
 }

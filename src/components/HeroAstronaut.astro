@@ -35,7 +35,7 @@ import { SOCIALS } from '../data/socials'
         alt=""
         sizes="(max-width: 860px) 160px, 210px"
         loading="eager"
-        fetchpriority="high"
+        fetchpriority="low"
       />
     </span>
     <span class="fj-astro-sprite fj-astro-sprite-meditate">
@@ -282,6 +282,8 @@ import { SOCIALS } from '../data/socials'
     let frame = null
     let lastTime = 0
     let particles = []
+    let cachedPerch = { x: 0, y: 0 }
+    let cachedWordCenters = []
 
     const words = wordEls.map(function (el) {
       return {
@@ -328,6 +330,19 @@ import { SOCIALS } from '../data/socials'
       }
     }
 
+    function syncActorInteractive () {
+      const interactive = !reduceMotion.matches && !isStillMode()
+      if (interactive) {
+        actorEl.removeAttribute('tabindex')
+        actorEl.removeAttribute('aria-hidden')
+        actorEl.style.pointerEvents = ''
+      } else {
+        actorEl.setAttribute('tabindex', '-1')
+        actorEl.setAttribute('aria-hidden', 'true')
+        actorEl.style.pointerEvents = 'none'
+      }
+    }
+
     function setPose (pose) {
       if (state.pose === pose) return
       state.pose = pose
@@ -358,10 +373,13 @@ import { SOCIALS } from '../data/socials'
       canvas.style.width = heroW + 'px'
       canvas.style.height = heroH + 'px'
 
-      const perch = getMoonPerch()
+      cachedPerch = getMoonPerch()
+      cachedWordCenters = wordEls.map(function (_, idx) {
+        return getWordCenter(idx)
+      })
       if (!shouldAnimate() || state.phase === 'meditate') {
-        state.x = perch.x
-        state.y = perch.y - 4
+        state.x = cachedPerch.x
+        state.y = cachedPerch.y - 4
         state.rot = 0
         state.scale = 1
         applyActorTransform()
@@ -431,7 +449,7 @@ import { SOCIALS } from '../data/socials'
       w.vrot += irot
       w.glow = 1
       w.el.classList.add('is-bumped')
-      const wc = getWordCenter(idx)
+      const wc = cachedWordCenters[idx]
       if (wc) spawnSparkBurst(wc.x, wc.y, '231, 199, 150', 11)
     }
 
@@ -441,6 +459,7 @@ import { SOCIALS } from '../data/socials'
 
     function settleStatic () {
       const perch = getMoonPerch()
+      cachedPerch = perch
       state.phase = 'meditate'
       state.phaseTime = 0
       state.x = perch.x
@@ -450,6 +469,7 @@ import { SOCIALS } from '../data/socials'
       particles = []
       setPose('meditate')
       actorEl.classList.remove('is-static')
+      syncActorInteractive()
       applyActorTransform()
       if (shadowEl) shadowEl.setAttribute('fill-opacity', '0.68')
       if (auraEl) auraEl.setAttribute('opacity', '0.82')
@@ -467,6 +487,7 @@ import { SOCIALS } from '../data/socials'
         settleStatic()
         return
       }
+      cachedPerch = getMoonPerch()
       particles = []
       state.phase = 'intro'
       state.phaseTime = 0
@@ -477,6 +498,7 @@ import { SOCIALS } from '../data/socials'
       state.scale = 0.94
       setPose('fly')
       actorEl.classList.remove('is-static')
+      syncActorInteractive()
       applyActorTransform()
       startLoop()
     }
@@ -484,6 +506,7 @@ import { SOCIALS } from '../data/socials'
     function triggerHop () {
       if (!shouldAnimate()) return
       const perch = getMoonPerch()
+      cachedPerch = perch
       state.phase = 'hop'
       state.phaseTime = 0
       setPose('fly')
@@ -501,8 +524,8 @@ import { SOCIALS } from '../data/socials'
       const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016
       lastTime = now
 
-      const perch = getMoonPerch()
-      const writingCenter = getWordCenter(3) || { x: heroW * 0.26, y: heroH * 0.42 }
+      const perch = cachedPerch
+      const writingCenter = cachedWordCenters[3] || { x: heroW * 0.26, y: heroH * 0.42 }
 
       if (state.phase === 'intro') {
         state.phaseTime += dt
@@ -642,6 +665,7 @@ import { SOCIALS } from '../data/socials'
 
     function startLoop () {
       if (!shouldAnimate() || frame) return
+      syncActorInteractive()
       lastTime = 0
       frame = window.requestAnimationFrame(tick)
     }
@@ -693,6 +717,7 @@ import { SOCIALS } from '../data/socials'
       }
     }
     const onReduceChange = function () {
+      syncActorInteractive()
       if (shouldAnimate()) {
         startLoop()
       } else {
