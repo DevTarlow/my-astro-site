@@ -422,6 +422,21 @@ body[data-view='about'] #sky {
   line-height: 1.6;
 }
 
+.fj-current a {
+  color: var(--body);
+  text-decoration: underline;
+  text-decoration-color: rgba(207, 174, 123, 0.35);
+  text-underline-offset: 3px;
+  transition:
+    color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+
+.fj-current a:hover {
+  color: var(--brass-bright);
+  text-decoration-color: var(--brass);
+}
+
 .fj-nowrap {
   white-space: nowrap;
 }
@@ -506,10 +521,17 @@ body[data-view='about'] #sky {
 }
 
 .fj-astro-dock {
-  position: relative;
   z-index: 2;
   width: min(100%, 296px);
   justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fj-astro-figure {
+  margin: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;

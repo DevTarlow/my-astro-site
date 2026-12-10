@@ -22,36 +22,37 @@ import { SOCIALS } from '../data/socials'
 
 <canvas class="fj-astro-canvas" id="fj-astro-canvas" aria-hidden="true"></canvas>
 
-<div class="fj-astro-flight-layer">
-  <button
-    type="button"
-    class="fj-astro-actor is-meditating is-static"
-    id="fj-astro-actor"
-    aria-label="Astronaut Tarlow meditating on the moon. Activate for a rocket micro-boost."
-  >
-    <span class="fj-astro-sprite fj-astro-sprite-fly">
-      <ContentImage
-        src="/images/tarlow-astro-fly.png"
-        alt=""
-        sizes="(max-width: 860px) 160px, 210px"
-        loading="eager"
-        fetchpriority="low"
-      />
-    </span>
-    <span class="fj-astro-sprite fj-astro-sprite-meditate">
-      <ContentImage
-        src="/images/tarlow-astro-meditate.png"
-        alt="Illustrated Astronaut Tarlow meditating peacefully above a mossy moon"
-        sizes="(max-width: 860px) 160px, 210px"
-        loading="eager"
-        fetchpriority="high"
-      />
-    </span>
-  </button>
-</div>
-
 <div class="fj-astro-dock">
-  <div class="fj-moon-stage" id="fj-moon-stage">
+  <figure class="fj-astro-figure">
+    <div class="fj-astro-flight-layer">
+      <button
+        type="button"
+        class="fj-astro-actor is-meditating is-static"
+        id="fj-astro-actor"
+        aria-label="Astronaut Tarlow meditating on the moon. Activate for a rocket micro-boost."
+      >
+        <span class="fj-astro-sprite fj-astro-sprite-fly">
+          <ContentImage
+            src="/images/tarlow-astro-fly.png"
+            alt=""
+            sizes="(max-width: 860px) 160px, 210px"
+            loading="eager"
+            fetchpriority="low"
+          />
+        </span>
+        <span class="fj-astro-sprite fj-astro-sprite-meditate">
+          <ContentImage
+            src="/images/tarlow-astro-meditate.png"
+            alt="Illustrated Astronaut Tarlow meditating peacefully above a mossy moon"
+            sizes="(max-width: 860px) 160px, 210px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </span>
+      </button>
+    </div>
+
+    <div class="fj-moon-stage" id="fj-moon-stage">
     <svg
       class="fj-moon-svg"
       viewBox="0 0 300 318"
@@ -197,15 +198,16 @@ import { SOCIALS } from '../data/socials'
     </svg>
   </div>
 
-  <div class="fj-astro-controls" id="fj-astro-controls">
-    <button type="button" class="fj-astro-btn" id="fj-astro-boost">Micro-boost</button>
-    <button type="button" class="fj-astro-btn" id="fj-astro-replay">Replay arrival</button>
-  </div>
+    <div class="fj-astro-controls" id="fj-astro-controls">
+      <button type="button" class="fj-astro-btn" id="fj-astro-boost">Micro-boost</button>
+      <button type="button" class="fj-astro-btn" id="fj-astro-replay">Replay arrival</button>
+    </div>
 
-  <div class="fj-astro-caption">
-    <span>Tarlow</span>
-    <span>Portland, Oregon</span>
-  </div>
+    <figcaption class="fj-astro-caption">
+      <span>Tarlow</span>
+      <span>Portland, Oregon</span>
+    </figcaption>
+  </figure>
 
   <div class="fj-portrait-socials">
     {
