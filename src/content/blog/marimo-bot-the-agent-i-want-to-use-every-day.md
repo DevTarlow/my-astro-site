@@ -11,7 +11,7 @@ featuredimage: /images/marimo-bot-app.png
 
 The first thing I want help with on my projects is all the writing around them: launch posts, product descriptions, and replies to reviews.
 
-I have six projects going right now (CopySprout, Moss Toolbox, Pixel Juice Studio, Handmade Checker, IndieGameScout, and Background Swapper), and each one has its own voice, audience, and to-do list. Whenever I start a fresh chat with a regular assistant, I burn half my time re-explaining what the product is, who buys it, and how it should sound.
+I keep several projects going at once, and each one has its own voice, audience, and to-do list. Whenever I start a fresh chat with a regular assistant, I burn half my time re-explaining what the product is, who buys it, and how it should sound.
 
 That is what I built Marimo Bot to fix. I wrote the longer backstory in [the case study](https://mossaistudio.com/projects/marimo-bot/), so here is the shorter version.
 
