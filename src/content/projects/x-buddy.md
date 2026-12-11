@@ -52,7 +52,7 @@ Requires Chrome 111+ and a local OpenAI-compatible server:
 2. Open `chrome://extensions`, turn on Developer mode, and click Load unpacked on the cloned folder.
 3. Open `https://x.com`.
 
-By default, Magic Reply points at `http://localhost:8080`, which you can change in Settings. I built it to help me grow on itch and keep my feed focused once I shift back to marketing, while I finish getting my core repos into shape.
+By default, Magic Reply points at `http://localhost:8080`, which you can change in Settings. I built it to help keep my feed focused once I shift back to marketing, while I finish getting my core repos into shape.
 
 I wrote about retiring SkyBuddy for XBuddy in [A Few Repos at a Time](/blog/a-few-repos-at-a-time/), and the old [SkyBuddy project page](/projects/skybuddy/) stays up as an archive.
 
