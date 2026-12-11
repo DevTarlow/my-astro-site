@@ -4351,9 +4351,9 @@ html {
 }
 
 .category-pill-launched {
-  border-color: rgba(207, 174, 123, 0.3);
-  color: var(--brass-bright);
-  background: rgba(207, 174, 123, 0.07);
+  border-color: rgba(140, 214, 164, 0.38);
+  color: #8cd6a4;
+  background: rgba(140, 214, 164, 0.1);
 }
 
 .category-pill-development {

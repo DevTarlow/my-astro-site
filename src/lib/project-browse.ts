@@ -56,7 +56,7 @@ export function groupByYear(rows: ProjectDisplay[]) {
   return [...years.entries()].sort((a, b) => Number(b[0]) - Number(a[0]))
 }
 
-/** Pill styling per project state. `Paused` is outlined brass, `Launched` filled. */
+/** Pill styling per project state. `Paused` is outlined brass, `Launched` is green. */
 export const categoryClass = (category: string | undefined) => {
   if (category === 'Launched') return 'category-pill category-pill-launched'
   if (category === 'Paused') return 'category-pill category-pill-paused'
