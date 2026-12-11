@@ -36,4 +36,4 @@ The whole build from plan to live site cost $0.68 in credits on OpenCode's Go pl
 
 Next up are a few site tweaks, some new guides, and some downtime with my dog, Sunshine.
 
-After that, I am jumping back into a couple of projects, including a big update for the [Sunshine Family Dashboard](/projects/sunshine-family-dashboard/) that rewrites a bunch of its features. I will post more on that once it is ready.
+After that, I am jumping back into a couple of projects to rewrite and polish features. I will post more on those once they are ready.

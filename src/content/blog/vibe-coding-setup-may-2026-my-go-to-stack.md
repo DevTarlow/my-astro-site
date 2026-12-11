@@ -10,7 +10,7 @@ Not long ago, learning to build full apps felt like a slog. I was deep in JavaSc
 
 I had built and sold software before using no-code automation tools, so I knew there had to be a faster way to go from an idea to a working app.
 
-With current AI coding tools, I spend much less time fighting boilerplate and more time deciding what the app should actually look like, what features belong in it, and how it should feel to use. Whether it is a local dashboard for my family like the [Sunshine Family Dashboard](/projects/sunshine-family-dashboard/) or [building an Astro site from scratch](/blog/hello-world-new-theme-new-vibe/), the bottleneck is mostly scoping the idea clearly instead of memorizing 15 frameworks.
+With current AI coding tools, I spend much less time fighting boilerplate and more time deciding what the app should actually look like, what features belong in it, and how it should feel to use. Whether it is a local dashboard for my family or [building an Astro site from scratch](/blog/hello-world-new-theme-new-vibe/), the bottleneck is mostly scoping the idea clearly instead of memorizing 15 frameworks.
 
 ## Why my stack keeps changing
 
