@@ -63,3 +63,7 @@ Requires the DeepSeek Harness (browser or desktop app). The repository is MIT-li
 3. Install and refresh the page (restart the Harness if the balance row says unavailable right after an update).
 
 [Get Peak Price Pal on GitHub](https://github.com/DevTarlow/dsh-peak-price-pal)
+
+## More DeepSeek Harness plugins
+
+- [Response Chime](/projects/dsh-response-chime/) - Plays a sound when an agent finishes answering, with four built-in chimes, custom WAV/MP3 uploads, and a background-only toggle.

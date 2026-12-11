@@ -37,3 +37,7 @@ Requires the DeepSeek Harness (browser or desktop app):
 Current version is `0.2.0`. Built-in sounds are generated in the browser and custom audio stays in local browser storage, so nothing gets uploaded anywhere.
 
 [Get Response Chime on GitHub](https://github.com/DevTarlow/dsh-response-chime)
+
+## More DeepSeek Harness plugins
+
+- [Peak Price Pal](/projects/dsh-peak-price-pal/) - Adds a peak/off-peak indicator under the composer and shows your live DeepSeek wallet balance and daily spend on hover.
