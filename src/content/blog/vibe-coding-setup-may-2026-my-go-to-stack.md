@@ -6,7 +6,7 @@ tags: [workflow, models]
 featuredimage: /images/vibe-coding-setup-may-2026.png
 ---
 
-Not long ago, learning to build full apps felt like a slog. I was deep in JavaScript and Python courses, typing out every single line by hand just to get small projects moving. There were plenty of frustrating nights and dead ends where I wondered if building full-stack apps solo was even realistic.
+Not long ago, learning to build full apps felt like a slog. I was deep in JavaScript and Python courses, typing out every single line by hand just to get small projects moving. There were plenty of frustrating nights and dead ends where I wondered if building full-stack apps on my own was even realistic.
 
 I had built and sold software before using no-code automation tools, so I knew there had to be a faster way to go from an idea to a working app.
 

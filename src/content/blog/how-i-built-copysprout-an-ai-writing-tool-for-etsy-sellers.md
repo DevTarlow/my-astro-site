@@ -7,7 +7,7 @@ tags:
   - etsy
 description: >-
   CopySprout is my subscription AI writing tool for Etsy sellers. Here is how I
-  built it, why it uses a subscription, and what shipping my first solo SaaS
+  built it, why it uses a subscription, and what shipping my first SaaS
   taught me.
 featuredimage: /images/copy-sprout-hero-section.png
 ---
@@ -56,7 +56,7 @@ CopySprout runs on Astro and Tailwind for the frontend, Firebase for auth, datab
 
 ## What I learned shipping it
 
-Building CopySprout solo taught me three things right away:
+Building CopySprout taught me three things right away:
 
 - **Ship the core tools first:** I cut extra features that sounded nice on paper and shipped only the tools sellers actually use week to week.
 - **Keep the UI as plain as the output:** The hardest part was keeping marketing language out of the app itself. If the tool is supposed to write like a real person, the interface should talk like one too.

@@ -11,7 +11,7 @@ export async function GET(context) {
 
   return rss({
     title: 'Tarlow.space',
-    description: 'Notes and projects from Tarlow, a solo developer in Portland, Oregon. Local-first tools, AI agents, and software builds.',
+    description: 'Notes and projects from Tarlow, an independent developer in Portland, Oregon. Local-first tools, AI agents, and software builds.',
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,
