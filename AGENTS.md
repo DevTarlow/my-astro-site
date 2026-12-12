@@ -76,6 +76,7 @@ Other helpers:
 - [src/lib/reading.ts](src/lib/reading.ts) - rough reading time from a Markdown body at 220 words per minute.
 - [src/lib/site.ts](src/lib/site.ts) - the editable `NOW` copy and the Portland location.
 - [src/lib/tag-redirects.mjs](src/lib/tag-redirects.mjs) - retired tag aliases passed to Astro's redirects in `astro.config.mjs`.
+- [src/lib/content-redirects.mjs](src/lib/content-redirects.mjs) - retired project and post addresses passed to the same redirect map.
 
 Date helper: [src/lib/dates.ts](src/lib/dates.ts) - `dateParts(date)` returns `long` / `short` / `monthYear` / `month` / `year`.
 
@@ -88,6 +89,10 @@ Plain-text excerpt helper: [src/lib/excerpt.ts](src/lib/excerpt.ts) - `plainText
 Blog tags are a deliberately small, lowercase, hyphenated set. Prefer the established tags shown on `/blog/tags/` and keep it that way: no near-duplicates (`AI` vs `AI automation` vs `ai-development`), no case variants (tag URLs are case sensitive), and no new tag that only ever covers one post.
 
 Retiring or renaming a tag means adding its old address to `folded` (a surviving tag covers the same ground) or `dropped` (no successor, so it points at the tag index) in [src/lib/tag-redirects.mjs](src/lib/tag-redirects.mjs). `astro.config.mjs` passes that map to `redirects`, and Astro emits a redirect page per entry, so old links keep working. Note that Astro treats two static routes differing only by case as a collision, so a lower-case alias cannot sit alongside the original spelling.
+
+### Retired posts and projects
+
+Removing a post or project leaves its old address dead, so add the slug to `retiredPosts` or `retiredProjects` in [src/lib/content-redirects.mjs](src/lib/content-redirects.mjs). `astro.config.mjs` merges that map into `redirects`, and Astro writes a `noindex` page per entry that sends the old link to `/blog/` or `/projects/`. Keep the space-named variant of a slug alongside the hyphenated one: Astro's glob loader slugifies spaces to hyphens, but percent-encoded old links can still arrive with the space. Rebuild to emit the redirect pages.
 
 ### Images
 
