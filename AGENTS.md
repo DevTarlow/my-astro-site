@@ -7,7 +7,7 @@ This file provides guidance to AI coding agents when working with this repositor
 | Command | Action |
 |---|---|
 | `npm run dev` | Start dev server at `localhost:4321` |
-| `npm run build` | Build production site to `./dist/` (runs image optimization first) |
+| `npm run build` | Build production site to `./dist/` (optimizes images, then fails when a live URL vanished without a redirect) |
 | `npm run preview` | Preview production build |
 | `npm run images` | Regenerate responsive WebP variants + manifest in `public/images/_opt/` |
 | `npm run fonts` | Refresh the self-hosted Inter and Instrument Serif files in `public/fonts/` |
@@ -93,6 +93,8 @@ Retiring or renaming a tag means adding its old address to `folded` (a surviving
 ### Retired posts and projects
 
 Removing a post or project leaves its old address dead, so add the slug to `retiredPosts` or `retiredProjects` in [src/lib/content-redirects.mjs](src/lib/content-redirects.mjs). `astro.config.mjs` merges that map into `redirects`, and Astro writes a `noindex` page per entry that sends the old link to `/blog/` or `/projects/`. Keep the space-named variant of a slug alongside the hyphenated one: Astro's glob loader slugifies spaces to hyphens, but percent-encoded old links can still arrive with the space. Rebuild to emit the redirect pages.
+
+The build enforces that map. [scripts/check-published-urls.mjs](scripts/check-published-urls.mjs) runs as `postbuild`, compares the live site's sitemap with the new one, and fails when an address that the last deploy published is missing and is not a key in `contentRedirects` or `tagRedirects`. The live sitemap is the baseline because `astro build` empties `dist/` before writing the new one, so the previous build's sitemap no longer exists by then; it also means the check runs on a cold checkout and in CI. If the baseline cannot be fetched it warns and skips instead of turning a build into a network test, and `SITEMAP_BASELINE` can point at another sitemap URL or a saved file. `/blog/page/N/` addresses are exempt because removing a post renumbers them.
 
 ### Images
 

@@ -20,6 +20,8 @@ export default [
         console: 'readonly',
         Buffer: 'readonly',
         fetch: 'readonly',
+        URL: 'readonly',
+        AbortSignal: 'readonly',
       },
     },
   },
