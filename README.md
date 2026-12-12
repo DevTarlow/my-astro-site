@@ -1,56 +1,45 @@
 # Tarlow.space
 
-The code behind [tarlow.space](https://tarlow.space), my personal site and field journal.
+This is the repository behind [tarlow.space](https://tarlow.space), my personal site and field journal.
 
-I write about the tools I build, the agents I run on my own machine, and the slower work of paying attention. Most posts start as something that happened that week: a launch, a rebuild, a lesson that cost me a weekend. Some are project notes, some are release write-ups, and a few are just a thought I wanted to keep.
+I am an independent developer in Portland, Oregon, building local-first tools, desktop companions, and practical AI software through [Moss AI Studio](https://mossaistudio.com/). Most posts start as something I actually ran into that week: shipping a release, wiring up local open-weight models, debugging an agent workflow, or taking a project apart to make it simpler.
 
-## What is here
+## Start reading
 
-- **[The journal](https://tarlow.space/blog/)** - essays and product notes on local-first software, agents, and building slowly.
-- **[Work](https://tarlow.space/projects/)** - the projects, what they do, and where each one stands.
-- **[About](https://tarlow.space/about/)** - the longer story, plus what I am working on now.
+- [The journal](https://tarlow.space/blog/): essays, build logs, and weekly notes
+- [Work](https://tarlow.space/projects/): tools, plugins, and apps, with where each one stands
+- [About](https://tarlow.space/about/): how I got back into building, plus what I am working on now
+- [RSS feed](https://tarlow.space/rss.xml): follow new posts without an account or algorithm
 
-No accounts, no comments, no feed to refresh. If you want new posts, there is an [RSS feed](https://tarlow.space/rss.xml).
+## Topics
 
-## How it is built
+The journal mostly follows four threads:
 
-A static site, generated at build time and served as plain HTML. Fonts are self-hosted, so visiting costs no third-party requests. The one script that is not mine is Google Analytics, and it loads nothing until a visitor accepts it.
+- [Agents](https://tarlow.space/blog/tags/agents/): running coding and desktop agents on real day-to-day work
+- [Local-first](https://tarlow.space/blog/tags/local-first/): offline apps, SQLite, Markdown memory, and running models on your own hardware
+- [Workflow](https://tarlow.space/blog/tags/workflow/): small scripts, tooling changes, and lessons from things that broke
+- [Launches](https://tarlow.space/blog/tags/launches/): putting products out into the world and writing down how they went
 
-- **Astro 7** for the build and the content collections
-- **Tailwind CSS 3** for styling and tokens
-- **TypeScript** where it earns its keep
-- **View Transitions** so moving between pages does not reload the sky
+## Recent projects
 
-The site is dark-only by design. One palette, one night sky, and a star field that stops moving when your system asks it to.
+- [Moss Photo Studio](https://tarlow.space/projects/moss-photo-studio/): pay-as-you-go web app that turns one real product photo into a full listing set and shop copy
+- [Marimo Bot](https://tarlow.space/projects/marimo-bot/): 100% local-first Tauri desktop companion tuned for small open-weight models
+- [Lichen Journal](https://tarlow.space/projects/lichen-journal/): offline Electron and SQLite daily journal with on-device reflection and handwritten photo OCR
+- [Handmade Checker](https://tarlow.space/projects/handmade-checker/): Chrome extension that checks Etsy listings in one click for AI-generated content
 
-## Running it locally
+See the rest on [the projects page](https://tarlow.space/projects/).
 
-You need Node 24 or newer.
+## Elsewhere
 
-```sh
-npm ci --legacy-peer-deps
-npm run dev
-```
+- [Moss AI Studio](https://mossaistudio.com/)
+- [X (@MossAIStudio)](https://x.com/MossAIStudio)
+- [Bluesky](https://bsky.app/profile/mossaistudio.bsky.social)
+- [YouTube](https://www.youtube.com/@mossaistudio)
+- [GitHub](https://github.com/DevTarlow/)
+- Email: [tarlow@mossaistudio.com](mailto:tarlow@mossaistudio.com)
 
-The site runs at `localhost:4321`. `npm run build` writes the production site to `dist/`, and a push to `main` builds and deploys it to GitHub Pages.
+## About this repo
 
-## Layout
+The site is built in the open with Astro 7, Tailwind CSS, and TypeScript, then deployed as static HTML to GitHub Pages. Fonts are self-hosted, the design is dark-only, and analytics stay off unless a visitor chooses to accept them.
 
-```
-src/
-  components/   navigation, cards, search, the sky
-  content/      posts and project notes (Markdown)
-  layouts/      the shared page shell
-  lib/          dates, excerpts, tag helpers
-  pages/        routes
-  styles/       tokens, prose, layout
-public/         fonts, images, favicon
-```
-
-Posts are Markdown files in `src/content/blog/`, and project notes are in `src/content/projects/`. Drafts are hidden in production and visible in development.
-
-## The writing
-
-The words and images are mine. The code is public because the site is built in the open and deployed from this repo.
-
-If you are here to run it or take it apart, [TECH.md](TECH.md) has the commands, routes, and deployment notes. The working notes for the agents that help me maintain it live in [AGENTS.md](AGENTS.md).
+The writing and images are mine. If you want to clone the repo, run it locally (`npm ci --legacy-peer-deps` and `npm run dev`), or see how the routes and build scripts work, check [TECH.md](TECH.md). Notes for coding agents that help maintain the repo live in [AGENTS.md](AGENTS.md).
