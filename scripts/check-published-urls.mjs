@@ -12,8 +12,9 @@
  *
  * Runs as `postbuild`, so a cold checkout and a build without network both
  * continue: if the baseline cannot be read the check warns and exits 0 rather
- * than turning a deploy into a network test. SITEMAP_BASELINE can point at
- * another sitemap URL or a local file instead.
+ * than turning a deploy into a network test. Set SITEMAP_BASELINE_STRICT=1 to
+ * exit 1 instead when the baseline cannot be read. SITEMAP_BASELINE can point
+ * at another sitemap URL or a local file instead.
  */
 import { readFile } from 'node:fs/promises'
 import { contentRedirects } from '../src/lib/content-redirects.mjs'
@@ -21,6 +22,7 @@ import { tagRedirects } from '../src/lib/tag-redirects.mjs'
 
 const CURRENT_SITEMAP = new URL('../dist/sitemap-0.xml', import.meta.url)
 const FETCH_TIMEOUT_MS = 8000
+const STRICT = process.env.SITEMAP_BASELINE_STRICT === '1'
 /** A removed post changes the last page number, so these cannot all be kept. */
 const PAGINATION = /^\/blog\/page\/\d+\/$/
 
@@ -67,6 +69,10 @@ async function loadBaseline (origin) {
 }
 
 function warnAndSkip (message) {
+  if (STRICT) {
+    console.error(`published URLs: ${message} (SITEMAP_BASELINE_STRICT=1)`)
+    process.exit(1)
+  }
   console.warn(`published URLs: ${message} Skipping the check.`)
   process.exit(0)
 }
