@@ -89,8 +89,17 @@ const postsData = sorted.map((post) => ({
         if (e.target.closest('[data-clear]')) clearSearch()
       })
 
+      function syncQuery (value) {
+        const url = new URL(window.location.href)
+        if ((url.searchParams.get('q') || '') === value) return
+        if (value) url.searchParams.set('q', value)
+        else url.searchParams.delete('q')
+        history.replaceState(history.state, '', url)
+      }
+
       function clearSearch () {
         runId += 1
+        syncQuery('')
         searchInput.value = ''
         searchResults.classList.add('hidden')
         defaultContent.classList.remove('hidden')
@@ -140,11 +149,13 @@ const postsData = sorted.map((post) => ({
 
       async function runSearch () {
         window.clearTimeout(debounceTimer)
-        const query = searchInput.value.trim().toLowerCase()
+        const rawQuery = searchInput.value.trim()
+        const query = rawQuery.toLowerCase()
         if (!query) {
           clearSearch()
           return
         }
+        syncQuery(rawQuery)
 
         const currentRun = ++runId
         if (!bodyIndex) await loadBodyIndex()
@@ -185,6 +196,12 @@ const postsData = sorted.map((post) => ({
         e.preventDefault()
         runSearch()
       })
+
+      const initialQuery = new URLSearchParams(window.location.search).get('q')
+      if (initialQuery) {
+        searchInput.value = initialQuery
+        runSearch()
+      }
     }
 
     if (document.readyState === 'loading') {
