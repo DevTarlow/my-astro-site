@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - run: npm ci --legacy-peer-deps
       - run: npm run build
+        env:
+          SITEMAP_BASELINE_STRICT: '1'
       # deploy-pages refuses to run when the workflow run holds more than one
       # artifact named "github-pages", and a re-run leaves the previous
       # attempt's artifact behind. Clear them before uploading the new one.
