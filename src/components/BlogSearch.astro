@@ -52,6 +52,26 @@ const postsData = sorted.map((post) => ({
 
 <script define:vars={{ postsData }} is:inline data-astro-rerun>
   (function () {
+    // Restore a query in place when Back/Forward moves between same-page ?q=
+    // entries. Register before the deferred ClientRouter module so query-only
+    // traversal does not trigger a view transition.
+    if (!window.__blogSearchHistory) {
+      window.__blogSearchHistory = true
+      window.addEventListener('popstate', function (event) {
+        if (!window.__blogSearchRestore) return
+        if (!document.getElementById('search-input')) return
+        if (window.__blogSearchPath !== window.location.pathname) return
+        event.stopImmediatePropagation()
+        window.__blogSearchRestore()
+      })
+      document.addEventListener('astro:before-swap', function () {
+        const cleanup = window.__blogSearchCleanup
+        window.__blogSearchRestore = null
+        window.__blogSearchCleanup = null
+        if (cleanup) cleanup()
+      })
+    }
+
     function init () {
       const searchForm = document.getElementById('search-form')
       const searchInput = document.getElementById('search-input')
@@ -64,6 +84,11 @@ const postsData = sorted.map((post) => ({
       let bodyIndexFailed = false
       let debounceTimer = 0
       let runId = 0
+
+      window.__blogSearchCleanup = function () {
+        window.clearTimeout(debounceTimer)
+        runId += 1
+      }
 
       function loadBodyIndex () {
         if (bodyIndexPromise) return bodyIndexPromise
@@ -82,29 +107,34 @@ const postsData = sorted.map((post) => ({
       searchInput.addEventListener('input', function () {
         loadBodyIndex()
         window.clearTimeout(debounceTimer)
-        debounceTimer = window.setTimeout(runSearch, 240)
+        debounceTimer = window.setTimeout(function () {
+          runSearch('push')
+        }, 240)
       })
 
       searchResults.addEventListener('click', function (e) {
-        if (e.target.closest('[data-clear]')) clearSearch()
+        if (e.target.closest('[data-clear]')) clearSearch('push')
       })
 
-      function syncQuery (value) {
+      function syncQuery (value, mode) {
+        if (mode === 'none') return
         const url = new URL(window.location.href)
         if ((url.searchParams.get('q') || '') === value) return
         if (value) url.searchParams.set('q', value)
         else url.searchParams.delete('q')
-        history.replaceState(history.state, '', url)
+        if (mode === 'push') history.pushState(history.state, '', url)
+        else history.replaceState(history.state, '', url)
       }
 
-      function clearSearch () {
+      function clearSearch (mode, focus) {
+        window.clearTimeout(debounceTimer)
         runId += 1
-        syncQuery('')
+        syncQuery('', mode)
         searchInput.value = ''
         searchResults.classList.add('hidden')
         defaultContent.classList.remove('hidden')
         searchResults.innerHTML = ''
-        searchInput.focus()
+        if (focus !== false) searchInput.focus()
       }
 
       function escapeHtml (str) {
@@ -147,15 +177,15 @@ const postsData = sorted.map((post) => ({
         ].join(' ').toLowerCase()
       }
 
-      async function runSearch () {
+      async function runSearch (mode) {
         window.clearTimeout(debounceTimer)
         const rawQuery = searchInput.value.trim()
         const query = rawQuery.toLowerCase()
         if (!query) {
-          clearSearch()
+          clearSearch(mode)
           return
         }
-        syncQuery(rawQuery)
+        syncQuery(rawQuery, mode)
 
         const currentRun = ++runId
         if (!bodyIndex) await loadBodyIndex()
@@ -194,13 +224,21 @@ const postsData = sorted.map((post) => ({
 
       searchForm.addEventListener('submit', function (e) {
         e.preventDefault()
-        runSearch()
+        runSearch('push')
       })
+
+      window.__blogSearchPath = window.location.pathname
+      window.__blogSearchRestore = function () {
+        const query = new URLSearchParams(window.location.search).get('q') || ''
+        searchInput.value = query
+        if (!query.trim()) clearSearch('none', false)
+        else runSearch('none')
+      }
 
       const initialQuery = new URLSearchParams(window.location.search).get('q')
       if (initialQuery) {
         searchInput.value = initialQuery
-        runSearch()
+        runSearch('replace')
       }
     }
 
