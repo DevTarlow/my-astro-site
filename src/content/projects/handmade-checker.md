@@ -4,6 +4,7 @@ pubDate: 2026-07-21
 draft: false
 category: Launched
 url: https://www.handmadechecker.com/
+caseStudy: https://mossaistudio.com/projects/handmade-checker/
 tags:
   - chrome-extension
   - etsy

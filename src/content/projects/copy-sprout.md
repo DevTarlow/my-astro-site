@@ -3,6 +3,7 @@ title: CopySprout - AI Writing Tool for Etsy Sellers
 pubDate: 2026-08-08
 draft: false
 category: Paused
+caseStudy: https://mossaistudio.com/projects/copy-sprout/
 tags:
   - etsy
   - ai-writing
