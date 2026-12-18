@@ -28,6 +28,8 @@ const projects = defineCollection({
     imageFit: z.enum(['cover', 'contain']).optional(),
     github: z.string().optional(),
     url: z.string().optional(),
+    /** Optional canonical case-study URL (e.g. on mossaistudio.com) when this page is a lightweight stub. */
+    caseStudy: z.url().optional(),
     /** Optional release download link and artifact checksum shown beneath project actions. */
     release: z
       .object({

@@ -61,6 +61,11 @@ const tags = (project.data.tags ?? []).slice(0, 4)
             <a href={project.data.url} target="_blank" rel="noopener noreferrer">Visit ↗</a>
           )
         }
+        {
+          project.data.caseStudy && (
+            <a href={project.data.caseStudy} target="_blank" rel="noopener noreferrer">Case study ↗</a>
+          )
+        }
       </div>
     </div>
   </div>

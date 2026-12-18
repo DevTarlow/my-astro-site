@@ -28,6 +28,7 @@ const tags = project.data.tags ?? []
 // CreativeWork rather than BlogPosting: a project page is not an article.
 // A paused product is still a shipped application, so it keeps SoftwareApplication.
 const isApplication = project.data.category === 'Launched' || project.data.category === 'Paused'
+const sameAs = [project.data.url, project.data.caseStudy].filter((v): v is string => Boolean(v))
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': isApplication ? 'SoftwareApplication' : 'CreativeWork',
@@ -37,7 +38,7 @@ const jsonLd = {
   url: `https://tarlow.space/projects/${project.id}/`,
   author: { '@type': 'Person', name: 'Tarlow', url: 'https://tarlow.space/about/' },
   ...(project.data.tags?.length ? { keywords: project.data.tags.join(', ') } : {}),
-  ...(project.data.url ? { sameAs: project.data.url } : {}),
+  ...(sameAs.length === 1 ? { sameAs: sameAs[0] } : sameAs.length > 1 ? { sameAs } : {}),
   ...(project.data.image ? { image: `https://tarlow.space${project.data.image}` } : {}),
 }
 ---
@@ -93,6 +94,11 @@ const jsonLd = {
                 <a href={project.data.url} target="_blank" rel="noopener noreferrer">Visit ↗</a>
               )
             }
+            {
+              project.data.caseStudy && (
+                <a href={project.data.caseStudy} target="_blank" rel="noopener noreferrer">Case study ↗</a>
+              )
+            }
           </div>
         </div>
         {
@@ -142,11 +148,15 @@ const jsonLd = {
           ← All projects
         </a>
         {
-          project.data.url && (
+          project.data.url ? (
             <a class="btn" href={project.data.url} target="_blank" rel="noopener noreferrer">
               Visit the project ↗
             </a>
-          )
+          ) : project.data.caseStudy ? (
+            <a class="btn" href={project.data.caseStudy} target="_blank" rel="noopener noreferrer">
+              Read the case study ↗
+            </a>
+          ) : null
         }
       </footer>
     </article>
