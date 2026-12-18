@@ -60,7 +60,7 @@ Astro 7 renders Markdown with Sätteri by default. `astro.config.mjs` sets `mark
 All content lives in `src/content/` using Astro's content collections with Zod schemas (see [src/content.config.ts](src/content.config.ts)):
 
 - **Blog** (`src/content/blog/`): Markdown files with `title`, `pubDate`, `description`, `tags`, optional `featuredimage`, `featuredimageAlt`, and `draft` flag.
-- **Projects** (`src/content/projects/`): Markdown files with same fields plus `category` (enum: `Launched` | `Development` | `Paused`), optional `image`, `imageAlt`, `github`, `url` (external link), `notice`, `featured`, and `draft`.
+- **Projects** (`src/content/projects/`): Markdown files with same fields plus `category` (enum: `Launched` | `Development` | `Paused`), optional `image`, `imageAlt`, `github`, `url` (external link), `caseStudy` (canonical case-study URL, e.g. on `mossaistudio.com`), `notice`, `featured`, and `draft`.
 
 Content access helpers are in [src/lib/posts.ts](src/lib/posts.ts):
 - `getPublicBlog()` / `getPublicProjects()` - filter drafts in production but show them in dev
@@ -138,7 +138,7 @@ Key components in [src/components/](src/components/):
 - **Pagination** - Prev/Next with page numbers, ellipsis for long ranges, configurable `basePath` (defaults to `/blog`). Links are 44px hit targets and the current page carries `aria-current="page"`; the `<nav>` is labelled "Pagination".
 - **ContentImage** - Reads the build-time image manifest and emits responsive `<picture>`/WebP `srcset` markup. Accepts `src` (public path), `alt`, `class`, `sizes`, `loading`, and `fetchpriority`; falls back to a plain `<img>` with `sharp` dimensions when the manifest is absent.
 - **ImageZoom** - Global click-to-zoom overlay for blog/project article images.
-- **ProjectFeaturedCard** - Two-column lead card for a project with `featured: true`: screenshot/thumbnail, date and category pill, title, full description, tags, GitHub/Visit actions. Takes a single `ProjectDisplay` row; the title is the only navigation tab stop in the card.
+- **ProjectFeaturedCard** - Two-column lead card for a project with `featured: true`: screenshot/thumbnail, date and category pill, title, full description, tags, GitHub/Visit/Case study actions. Takes a single `ProjectDisplay` row; the title is the only navigation tab stop in the card.
 - **ProjectIndexRow** - Compact row for everything not featured: 74x50 thumbnail (initial fallback), title, one-line description, category pill and month on desktop. On small screens the meta column drops and the description wraps. The whole row is a single link.
 - **RelatedPosts** - Tag-based related notes under an article, with date, title, and a compact row layout. Titles only; no truncated excerpts.
 - **ShareButtons** - Bluesky and X share links plus a client-side copy-link button. Intent URLs only, no API calls.
@@ -203,4 +203,13 @@ Pushing to `main` triggers [.github/workflows/deploy.yml](.github/workflows/depl
 
 Add a new blog post: create a `.md` file in `src/content/blog/` with the required frontmatter (`title`, `pubDate`, `description`, `tags`). Prefer the established tags shown on `/blog/tags/` rather than inventing a new one. Add `draft: true` to preview before publishing. Blog posts render with prose styling and tag links. For featured images, place them in `/public/images/` and reference as `/images/filename.png`.
 
-Projects follow the same pattern in `src/content/projects/` with the additional `category` field (`Launched` or `Development`). Add `featured: true` to give a project the full card at the top of `/projects/` (every featured project gets one, and the rest render as compact index rows), and `url` for an external "Visit" link. Images need no import or build step - just drop the file in `public/images/` and reference `/images/filename.png`; the optimizer picks it up on the next `npm run dev` / `npm run build`.
+Projects follow the same pattern in `src/content/projects/` with the additional `category` field (`Launched` or `Development`). Add `featured: true` to give a project the full card at the top of `/projects/` (every featured project gets one, and the rest render as compact index rows), `url` for an external "Visit" link, and `caseStudy` for a canonical case-study URL (such as `mossaistudio.com/projects/<slug>/`). Images need no import or build step - just drop the file in `public/images/` and reference `/images/filename.png`; the optimizer picks it up on the next `npm run dev` / `npm run build`.
+
+### Content Boundary (Tarlow.space vs. Moss AI Studio)
+
+Each piece of content gets one canonical home so nothing is written or maintained twice:
+
+- **Moss AI Studio (`mossaistudio.com`)** is the client/product storefront: commercial product pages, deep architecture/benchmark case studies, buyer-facing guides, and custom-work proof.
+- **Tarlow.space (`tarlow.space`)** is the personal site and field journal: dev notes, local AI experiments, coding workflow posts, personal reflections, and smaller open-source/personal tools.
+
+When a project's canonical case study lives on Moss AI Studio, keep its page in `src/content/projects/` as a lightweight stub (roughly 100-180 words: what it is, why you built it, current status, and one link to the full case study) with `caseStudy` set in frontmatter. Do not duplicate feature matrices, architecture breakdowns, or benchmark tables from `mossaistudio.com`.
