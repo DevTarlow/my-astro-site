@@ -11,21 +11,10 @@ import HeroAstronaut from '../components/HeroAstronaut.astro'
 const posts = await getPublicBlog()
 posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
 
-const allProjects = await getPublicProjects()
-const projectsById = new Map(allProjects.map((project) => [project.id, project]))
-const selectedProjects = [
-  'lichen-journal',
-  'marimo-bot',
-  'moss-photo-studio',
-  'background-swapper',
-]
-  .map((id) => projectsById.get(id))
-  .filter((project): project is NonNullable<typeof project> => Boolean(project))
-// The home section reads newest first, so the order stays tied to the dates
-// rather than to the order of the ids above.
-const workProjects = (selectedProjects.length > 0 ? selectedProjects : allProjects.slice(0, 5)).sort(
+const allProjects = (await getPublicProjects()).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
 )
+const workProjects = allProjects.slice(0, 5)
 
 const latestPost = posts[0]!
 const recent = posts.slice(1, 4)
@@ -36,8 +25,9 @@ const latestTag = (latestPost.data.tags ?? [])[0] ?? 'Field note'
 
 const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0]
 
-// Short editorial lines for the selected projects on the home page. The full
-// project descriptions live on /projects/.
+// Short editorial lines for projects on the home page where the first sentence
+// of the description is longer than the row needs. The full descriptions live on
+// /projects/.
 const workTaglines: Record<string, string> = {
   'lichen-journal': 'A private, offline desktop journal with local reflection and photo OCR.',
   'moss-photo-studio': 'Turn one product photo into a full listing set and shop copy.',
@@ -193,11 +183,11 @@ const jsonLd = [
         </div>
       </section>
 
-      <section class="fj-section" id="work" aria-labelledby="selected-work">
+      <section class="fj-section" id="work" aria-labelledby="latest-work">
         <div class="fj-section-head">
           <div>
-            <p class="label">Selected work</p>
-            <h2 id="selected-work">Things I've been building</h2>
+            <p class="label">Latest work</p>
+            <h2 id="latest-work">Things I've been building</h2>
           </div>
           <a class="small-link" href="/projects/">All {allProjects.length} projects</a>
         </div>
