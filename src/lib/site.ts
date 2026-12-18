@@ -19,8 +19,8 @@ export function nowMonth(date: Date = new Date()): string {
 export const NOW = {
   building: [
     { label: 'Moss Photo Studio', href: 'https://mossphotostudio.com/' },
+    { label: 'Moss Agent', href: 'https://github.com/DevTarlow/moss-agent' },
     { label: 'My Marimo', href: 'https://github.com/DevTarlow/my-marimo' },
-    { label: 'Moss AI Studio', href: 'https://mossaistudio.com/' },
   ],
   practicing: 'Testing local models, getting outside',
   home: 'Portland, Oregon',
